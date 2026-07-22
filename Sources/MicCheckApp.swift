@@ -1,10 +1,5 @@
 import SwiftUI
 import AppKit
-import KeyboardShortcuts
-
-extension KeyboardShortcuts.Name {
-    static let toggleMute = Self("toggleMute", default: .init(.m, modifiers: [.command, .shift]))
-}
 
 @main
 struct MicCheckApp: App {
@@ -32,7 +27,11 @@ struct MicCheckApp: App {
             VStack(alignment: .leading, spacing: 20) {
                 Text("MicCheck Preferences").font(.title)
                 Form {
-                    KeyboardShortcuts.Recorder("Toggle Mute:", name: .toggleMute)
+                    LabeledContent("Toggle Mute:") {
+                        ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
+                            AppState.shared.toggleMute()
+                        }
+                    }
                     Picker("Hold Key:", selection: $appState.holdToggleKey) {
                         ForEach(HoldToggleKey.allCases) { key in
                             Text(key.displayName).tag(key)
@@ -56,8 +55,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
 
-        // Setup KeyboardShortcuts for toggle
-        KeyboardShortcuts.onKeyUp(for: .toggleMute) {
+        GlobalHotKey.shared.register(AppState.shared.toggleMuteShortcut) {
             AppState.shared.toggleMute()
         }
 

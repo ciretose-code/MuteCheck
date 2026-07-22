@@ -39,6 +39,7 @@ class AppState: ObservableObject {
     @AppStorage("holdToggleEnabled") var holdToggleEnabled: Bool = false
     @AppStorage("holdToggleKey") var holdToggleKey: HoldToggleKey = .rightOption
     @AppStorage("overlayEnabled") var overlayEnabled: Bool = true
+    @AppStorage("toggleMuteShortcut") var toggleMuteShortcut: RecordedShortcut = .default
 
     private init() {
         self.isMuted = AudioController.shared.isMuted
