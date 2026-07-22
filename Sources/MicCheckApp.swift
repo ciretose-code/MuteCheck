@@ -44,6 +44,15 @@ struct MicCheckApp: App {
             }
             .padding(40)
             .frame(width: 400, height: 200)
+            .onAppear {
+                // LSUIElement (accessory) apps don't activate themselves when opening a
+                // window, so it can open behind whatever's currently focused even though
+                // it's on-screen. (The window's position itself is left alone: AppKit
+                // restores it to wherever the user last had it, on whichever display
+                // System Settings > Displays has configured as primary — overriding that
+                // would be wrong for anyone whose primary display isn't their built-in one.)
+                NSApp.activate()
+            }
         }
     }
 }
