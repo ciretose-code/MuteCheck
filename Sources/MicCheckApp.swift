@@ -1,10 +1,5 @@
 import SwiftUI
 import AppKit
-import KeyboardShortcuts
-
-extension KeyboardShortcuts.Name {
-    static let toggleMute = Self("toggleMute", default: .init(.m, modifiers: [.command, .shift]))
-}
 
 @main
 struct MicCheckApp: App {
@@ -32,7 +27,11 @@ struct MicCheckApp: App {
             VStack(alignment: .leading, spacing: 20) {
                 Text("MicCheck Preferences").font(.title)
                 Form {
-                    KeyboardShortcuts.Recorder("Toggle Mute:", name: .toggleMute)
+                    LabeledContent("Toggle Mute:") {
+                        ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
+                            AppState.shared.toggleMute()
+                        }
+                    }
                     Picker("Hold Key:", selection: $appState.holdToggleKey) {
                         ForEach(HoldToggleKey.allCases) { key in
                             Text(key.displayName).tag(key)
@@ -45,6 +44,15 @@ struct MicCheckApp: App {
             }
             .padding(40)
             .frame(width: 400, height: 200)
+            .onAppear {
+                // LSUIElement (accessory) apps don't activate themselves when opening a
+                // window, so it can open behind whatever's currently focused even though
+                // it's on-screen. (The window's position itself is left alone: AppKit
+                // restores it to wherever the user last had it, on whichever display
+                // System Settings > Displays has configured as primary — overriding that
+                // would be wrong for anyone whose primary display isn't their built-in one.)
+                NSApp.activate()
+            }
         }
     }
 }
@@ -56,8 +64,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
 
-        // Setup KeyboardShortcuts for toggle
-        KeyboardShortcuts.onKeyUp(for: .toggleMute) {
+        GlobalHotKey.shared.register(AppState.shared.toggleMuteShortcut) {
             AppState.shared.toggleMute()
         }
 
