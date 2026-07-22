@@ -1,0 +1,21 @@
+name: MicCheck
+options:
+  bundleIdPrefix: com.miccheck
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
+targets:
+  MicCheck:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Sources]
+    dependencies:
+      - package: KeyboardShortcuts
+    info:
+      path: Info.plist
+      properties:
+        LSUIElement: true
+        NSMicrophoneUsageDescription: "MicCheck needs access to control the microphone mute state."
+        NSAppleEventsUsageDescription: "MicCheck needs to use global hotkeys."
