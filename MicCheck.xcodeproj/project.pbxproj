@@ -10,6 +10,7 @@
 		72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */; };
 		7E018191B63C2F86649B1F74 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C38555B5944EE06687846D2 /* AppState.swift */; };
 		82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063758B3A88814D96AFFAE75 /* MicCheckApp.swift */; };
+		4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B915035DF8C55937FF15 /* MenuButtonView.swift */; };
 		D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */; };
 		ED044C9D150EF162839E4A4F /* OverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E766028AD65F6899B3471119 /* OverlayManager.swift */; };
 		FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F328A33BECE84CD1909A6C48 /* AudioController.swift */; };
@@ -24,6 +25,7 @@
 		CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
 		E766028AD65F6899B3471119 /* OverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayManager.swift; sourceTree = "<group>"; };
 		F328A33BECE84CD1909A6C48 /* AudioController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioController.swift; sourceTree = "<group>"; };
+		FF24B915035DF8C55937FF15 /* MenuButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButtonView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +45,7 @@
 				9C38555B5944EE06687846D2 /* AppState.swift */,
 				F328A33BECE84CD1909A6C48 /* AudioController.swift */,
 				CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */,
+				FF24B915035DF8C55937FF15 /* MenuButtonView.swift */,
 				063758B3A88814D96AFFAE75 /* MicCheckApp.swift */,
 				E766028AD65F6899B3471119 /* OverlayManager.swift */,
 				CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */,
@@ -134,6 +137,7 @@
 				7E018191B63C2F86649B1F74 /* AppState.swift in Sources */,
 				FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */,
 				D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */,
+				4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */,
 				82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */,
 				ED044C9D150EF162839E4A4F /* OverlayManager.swift in Sources */,
 				72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */,
