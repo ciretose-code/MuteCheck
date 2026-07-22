@@ -142,6 +142,9 @@ struct ShortcutRecorderView: View {
             startRecording()
         }
         .disabled(isRecording)
+        .onDisappear {
+            stopRecording()
+        }
     }
 
     private func startRecording() {
