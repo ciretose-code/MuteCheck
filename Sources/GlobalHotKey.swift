@@ -2,26 +2,40 @@ import AppKit
 import Carbon.HIToolbox
 import SwiftUI
 
-struct RecordedShortcut: Codable, Equatable {
+struct RecordedShortcut: Equatable {
     let keyCode: Int
     let carbonModifiers: Int
     let displayString: String
 }
 
 extension RecordedShortcut: RawRepresentable {
+    // `RecordedShortcut` intentionally does NOT conform to `Codable` itself: Foundation
+    // auto-implements `Encodable`/`Decodable` for any `RawRepresentable` type whose
+    // `RawValue` is itself `Codable`, by encoding/decoding through `rawValue`. If
+    // `RecordedShortcut` were also `Codable`, that generated `encode(to:)` would call
+    // `rawValue`, which calls `JSONEncoder().encode(self)`, which calls `encode(to:)`
+    // again — infinite recursion and a stack-overflow crash. This private `Wire` type
+    // carries the actual `Codable` conformance instead, so there's no cycle.
+    private struct Wire: Codable {
+        let keyCode: Int
+        let carbonModifiers: Int
+        let displayString: String
+    }
+
     init?(rawValue: String) {
         guard
             let data = rawValue.data(using: .utf8),
-            let decoded = try? JSONDecoder().decode(RecordedShortcut.self, from: data)
+            let wire = try? JSONDecoder().decode(Wire.self, from: data)
         else {
             return nil
         }
-        self = decoded
+        self.init(keyCode: wire.keyCode, carbonModifiers: wire.carbonModifiers, displayString: wire.displayString)
     }
 
     var rawValue: String {
+        let wire = Wire(keyCode: keyCode, carbonModifiers: carbonModifiers, displayString: displayString)
         guard
-            let data = try? JSONEncoder().encode(self),
+            let data = try? JSONEncoder().encode(wire),
             let string = String(data: data, encoding: .utf8)
         else {
             return "{}"
