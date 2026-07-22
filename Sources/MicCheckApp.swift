@@ -7,22 +7,6 @@ struct MicCheckApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("MicCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
-            Toggle("Muted", isOn: Binding(
-                get: { appState.isMuted },
-                set: { appState.setMute($0) }
-            ))
-            Toggle("Show Overlay", isOn: $appState.overlayEnabled)
-            Toggle("Hold-to-Toggle Mute (\(appState.holdToggleKey.displayName))", isOn: $appState.holdToggleEnabled)
-            Divider()
-            SettingsLink {
-                Text("Preferences...")
-            }
-            Button("Quit") {
-                NSApplication.shared.terminate(nil)
-            }
-        }
-
         Settings {
             VStack(alignment: .leading, spacing: 20) {
                 Text("MicCheck Preferences").font(.title)
