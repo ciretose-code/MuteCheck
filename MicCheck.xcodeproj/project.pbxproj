@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		06D625DF5626BAA9D16CA08F /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 8E89EE586706D75E71072C09 /* KeyboardShortcuts */; };
 		72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */; };
 		7E018191B63C2F86649B1F74 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C38555B5944EE06687846D2 /* AppState.swift */; };
 		82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063758B3A88814D96AFFAE75 /* MicCheckApp.swift */; };
@@ -17,6 +16,7 @@
 
 /* Begin PBXFileReference section */
 		063758B3A88814D96AFFAE75 /* MicCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicCheckApp.swift; sourceTree = "<group>"; };
+		7BD952B530117EBB00E9BAFC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		9C38555B5944EE06687846D2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		A3571C18FC531BFD3C6574FC /* MicCheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
@@ -29,7 +29,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				06D625DF5626BAA9D16CA08F /* KeyboardShortcuts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -48,6 +47,14 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		7BD952B630117EBB00E9BAFC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7BD952B530117EBB00E9BAFC /* AppIcon.icon */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		EE09D6BC092B09FA8E907042 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -59,6 +66,7 @@
 		FC5F27C162493B1C2F9B265F = {
 			isa = PBXGroup;
 			children = (
+				7BD952B630117EBB00E9BAFC /* Resources */,
 				78A6A0352AC5CE07E66A9919 /* Sources */,
 				EE09D6BC092B09FA8E907042 /* Products */,
 			);
@@ -80,7 +88,6 @@
 			);
 			name = MicCheck;
 			packageProductDependencies = (
-				8E89EE586706D75E71072C09 /* KeyboardShortcuts */,
 			);
 			productName = MicCheck;
 			productReference = A3571C18FC531BFD3C6574FC /* MicCheck.app */;
@@ -105,7 +112,6 @@
 			mainGroup = FC5F27C162493B1C2F9B265F;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A21D1B89AB954110D4394C1E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EE09D6BC092B09FA8E907042 /* Products */;
@@ -324,25 +330,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		A21D1B89AB954110D4394C1E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.0.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		8E89EE586706D75E71072C09 /* KeyboardShortcuts */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A21D1B89AB954110D4394C1E /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
-			productName = KeyboardShortcuts;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 01930F323EBD3725DA0B253F /* Project object */;
 }
