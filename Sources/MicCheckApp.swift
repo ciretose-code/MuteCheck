@@ -10,7 +10,7 @@ extension KeyboardShortcuts.Name {
 struct MicCheckApp: App {
     @StateObject private var appState = AppState.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
+
     var body: some Scene {
         MenuBarExtra("MicCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
             Toggle("Muted", isOn: Binding(
@@ -18,7 +18,7 @@ struct MicCheckApp: App {
                 set: { appState.setMute($0) }
             ))
             Toggle("Show Overlay", isOn: $appState.overlayEnabled)
-            Toggle("Push-To-Talk Mode (Right Option)", isOn: $appState.pushToTalkEnabled)
+            Toggle("Hold-to-Toggle Mute (\(appState.holdToggleKey.displayName))", isOn: $appState.holdToggleEnabled)
             Divider()
             SettingsLink {
                 Text("Preferences...")
@@ -27,14 +27,19 @@ struct MicCheckApp: App {
                 NSApplication.shared.terminate(nil)
             }
         }
-        
+
         Settings {
             VStack(alignment: .leading, spacing: 20) {
                 Text("MicCheck Preferences").font(.title)
                 Form {
                     KeyboardShortcuts.Recorder("Toggle Mute:", name: .toggleMute)
+                    Picker("Hold Key:", selection: $appState.holdToggleKey) {
+                        ForEach(HoldToggleKey.allCases) { key in
+                            Text(key.displayName).tag(key)
+                        }
+                    }
                 }
-                Text("Push-To-Talk: Hold Right Option key to temporarily unmute.\n(Requires Accessibility Permissions)")
+                Text("Hold the selected key to temporarily flip your mute state; release to restore it.\n(Requires Accessibility Permissions)")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -46,49 +51,46 @@ struct MicCheckApp: App {
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     var globalMonitor: Any?
-    
+    var holdStartMuteState: Bool?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
-        
+
         // Setup KeyboardShortcuts for toggle
         KeyboardShortcuts.onKeyUp(for: .toggleMute) {
             AppState.shared.toggleMute()
         }
-        
-        // Force the app to request Accessibility permissions if needed (needed for global Push-To-Talk)
+
+        // Force the app to request Accessibility permissions if needed (needed for global hold-to-toggle)
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
         AXIsProcessTrustedWithOptions(options as CFDictionary)
-        
-        setupPushToTalkMonitor()
+
+        setupHoldToggleMonitor()
     }
-    
-    func setupPushToTalkMonitor() {
-        // We will listen for flagsChanged for Right Option
-        // 61 is typically the keyCode for Right Option
-        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged) { event in
-            guard AppState.shared.pushToTalkEnabled else { return }
-            
-            if event.keyCode == 61 {
-                let isRightOptionDown = event.modifierFlags.contains(.option)
-                if isRightOptionDown {
-                    AppState.shared.setMute(false) // Unmute when pressed
-                } else {
-                    AppState.shared.setMute(true)  // Mute when released
-                }
-            }
+
+    func handleFlagsChanged(_ event: NSEvent) {
+        guard AppState.shared.holdToggleEnabled else { return }
+        let key = AppState.shared.holdToggleKey
+        guard event.keyCode == key.rawValue else { return }
+
+        let isKeyDown = event.modifierFlags.contains(key.modifierFlag)
+        if isKeyDown {
+            let current = AppState.shared.isMuted
+            holdStartMuteState = current
+            AppState.shared.setMute(!current)
+        } else if let priorState = holdStartMuteState {
+            AppState.shared.setMute(priorState)
+            holdStartMuteState = nil
         }
-        
-        // Also listen locally
-        NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { event in
-            guard AppState.shared.pushToTalkEnabled else { return event }
-            if event.keyCode == 61 {
-                let isRightOptionDown = event.modifierFlags.contains(.option)
-                if isRightOptionDown {
-                    AppState.shared.setMute(false)
-                } else {
-                    AppState.shared.setMute(true)
-                }
-            }
+    }
+
+    func setupHoldToggleMonitor() {
+        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
+            self?.handleFlagsChanged(event)
+        }
+
+        NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
+            self?.handleFlagsChanged(event)
             return event
         }
     }
