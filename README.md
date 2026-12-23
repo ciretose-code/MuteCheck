@@ -1,4 +1,4 @@
-# MicCheck
+# Mic//Check
 
 Mute and unmute your Mac's microphone from anywhere, and always see which state you're in.
 
@@ -9,7 +9,7 @@ Mute and unmute your Mac's microphone from anywhere, and always see which state 
 - **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute.
 - **Follows your devices** — changes made elsewhere show up, and if you're muted, a newly selected input device is muted too.
 
-MicCheck has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Preferences, hide the overlay, or quit.
+Mic//Check has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Preferences, hide the overlay, or quit.
 
 Microphones without a mute control are muted by setting their input volume to zero.
 
@@ -19,7 +19,7 @@ Microphones without a mute control are muted by setting their input volume to ze
 
 ## Install
 
-Download the DMG from the [latest release](https://github.com/ciretose-code/MicCheck/releases/latest) and drag MicCheck to Applications.
+Download the DMG from the [latest release](https://github.com/ciretose-code/MicCheck/releases/latest) and drag MicCheck to Applications (the app file is `MicCheck.app`; it calls itself Mic//Check).
 
 To verify a download, get `SHA256SUMS` and `SHA256SUMS.minisig` from the same release, then:
 
@@ -31,9 +31,9 @@ shasum -a 256 -c SHA256SUMS
 
 ## Permissions
 
-MicCheck never records or listens to audio; it only reads and changes the input device's mute and volume settings. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
+Mic//Check never records or listens to audio; it only reads and changes the input device's mute and volume settings. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
 
-Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. MicCheck asks for it only when you turn that feature on.
+Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. Mic//Check asks for it only when you turn that feature on.
 
 ## Building from source
 

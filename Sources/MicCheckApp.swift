@@ -9,7 +9,9 @@ struct MicCheckApp: App {
     var body: some Scene {
         Settings {
             VStack(alignment: .leading, spacing: 20) {
-                Text("MicCheck Preferences").font(.title)
+                // The slashes match the overlay's live (green) and muted (red) colors.
+                Text("Mic\(Text("/").foregroundStyle(.green))\(Text("/").foregroundStyle(.red))Check Preferences")
+                    .font(.title)
                 Form {
                     LabeledContent("Toggle Mute:") {
                         ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
