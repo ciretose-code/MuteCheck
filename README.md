@@ -1,4 +1,4 @@
-# Mute//Check
+# Mute$\color{green}{/}\color{red}{/}$Check
 
 Mute and unmute your Mac's microphone from anywhere, and always see which state you're in.
 
