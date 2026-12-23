@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0A1F3000000000000000001 /* MuteSignal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000002 /* MuteSignal.swift */; };
+		C0A1F3000000000000000003 /* MuteBlock.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000004 /* MuteBlock.m */; };
+		C0A1F3000000000000000005 /* MuteCheckBlock.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000006 /* MuteCheckBlock.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C0A1F2000000000000000001 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7BD952B530117EBB00E9BAFC /* AppIcon.icon */; };
 		4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B915035DF8C55937FF15 /* MenuButtonView.swift */; };
 		72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */; };
@@ -17,7 +20,36 @@
 		FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F328A33BECE84CD1909A6C48 /* AudioController.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C0A1F3000000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 01930F323EBD3725DA0B253F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0A1F3000000000000000009;
+			remoteInfo = MuteCheckBlock;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0A1F3000000000000000008 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0A1F3000000000000000005 /* MuteCheckBlock.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		C0A1F3000000000000000002 /* MuteSignal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteSignal.swift; sourceTree = "<group>"; };
+		C0A1F3000000000000000004 /* MuteBlock.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MuteBlock.m; sourceTree = "<group>"; };
+		C0A1F3000000000000000006 /* MuteCheckBlock.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MuteCheckBlock.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0A1F3000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C0A1F3000000000000000011 /* AudioUnit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AudioUnit.entitlements; sourceTree = "<group>"; };
 		063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteCheckApp.swift; sourceTree = "<group>"; };
 		7BD952B530117EBB00E9BAFC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		9C38555B5944EE06687846D2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -41,9 +73,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C0A1F3000000000000000012 /* AudioUnit */ = {
+			isa = PBXGroup;
+			children = (
+				C0A1F3000000000000000004 /* MuteBlock.m */,
+				C0A1F3000000000000000010 /* Info.plist */,
+				C0A1F3000000000000000011 /* AudioUnit.entitlements */,
+			);
+			path = AudioUnit;
+			sourceTree = "<group>";
+		};
 		78A6A0352AC5CE07E66A9919 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				C0A1F3000000000000000002 /* MuteSignal.swift */,
 				9C38555B5944EE06687846D2 /* AppState.swift */,
 				F328A33BECE84CD1909A6C48 /* AudioController.swift */,
 				CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */,
@@ -67,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				A3571C18FC531BFD3C6574FC /* MuteCheck.app */,
+				C0A1F3000000000000000006 /* MuteCheckBlock.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -77,6 +121,7 @@
 				C0A1F1000000000000000001 /* Shared.xcconfig */,
 				7BD952B630117EBB00E9BAFC /* Resources */,
 				78A6A0352AC5CE07E66A9919 /* Sources */,
+				C0A1F3000000000000000012 /* AudioUnit */,
 				EE09D6BC092B09FA8E907042 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,6 +129,22 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C0A1F3000000000000000009 /* MuteCheckBlock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0A1F3000000000000000013 /* Build configuration list for PBXNativeTarget "MuteCheckBlock" */;
+			buildPhases = (
+				C0A1F3000000000000000014 /* Sources */,
+				C0A1F3000000000000000015 /* Match the app's version */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MuteCheckBlock;
+			productName = MuteCheckBlock;
+			productReference = C0A1F3000000000000000006 /* MuteCheckBlock.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F09320BE239ED644E41E7368 /* MuteCheck */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MuteCheck" */;
@@ -91,10 +152,12 @@
 				C0A1F2000000000000000002 /* Resources */,
 				051A966E06BE3D9C63EB6747 /* Sources */,
 				D85E2408A5C46800CCC3511F /* Frameworks */,
+				C0A1F3000000000000000008 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0A1F3000000000000000016 /* PBXTargetDependency */,
 			);
 			name = MuteCheck;
 			packageProductDependencies = (
@@ -129,6 +192,7 @@
 			projectRoot = "";
 			targets = (
 				F09320BE239ED644E41E7368 /* MuteCheck */,
+				C0A1F3000000000000000009 /* MuteCheckBlock */,
 			);
 		};
 /* End PBXProject section */
@@ -144,11 +208,40 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		C0A1F3000000000000000015 /* Match the app's version */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Match the app's version";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n# Releases only bump the app's Info.plist.\nfor key in CFBundleShortVersionString CFBundleVersion; do\n  plutil -replace $key -string \"$(plutil -extract $key raw \"$SRCROOT/Info.plist\")\" \"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		C0A1F3000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0A1F3000000000000000003 /* MuteBlock.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		051A966E06BE3D9C63EB6747 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0A1F3000000000000000001 /* MuteSignal.swift in Sources */,
 				7E018191B63C2F86649B1F74 /* AppState.swift in Sources */,
 				FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */,
 				D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */,
@@ -161,7 +254,49 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		C0A1F3000000000000000016 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0A1F3000000000000000009 /* MuteCheckBlock */;
+			targetProxy = C0A1F3000000000000000007 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		C0A1F3000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AudioUnit/AudioUnit.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = AudioUnit/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck.Block;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C0A1F3000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AudioUnit/AudioUnit.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = AudioUnit/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck.Block;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 		0F9264C5FBD8984CF3EB05CB /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = C0A1F1000000000000000001 /* Shared.xcconfig */;
@@ -342,6 +477,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C0A1F3000000000000000013 /* Build configuration list for PBXNativeTarget "MuteCheckBlock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0A1F3000000000000000017 /* Debug */,
+				C0A1F3000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MuteCheck" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

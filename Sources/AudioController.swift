@@ -5,7 +5,7 @@ enum MicState: Equatable {
     /// Every mic in use is muted.
     case muted
     case live
-    /// The default input can't be muted, or there isn't one.
+    /// There's no default input, or it can't be muted and no Audio Hijack block is running.
     case unavailable
     /// The default input is muted, but these mics are in use and still live.
     case exposed([String])
@@ -23,7 +23,11 @@ protocol AudioHardware: AnyObject {
     /// Physical mics only. Virtual devices carry app audio, or a physical mic that is listed itself.
     var inputDevices: [AudioDeviceID] { get }
     /// The physical mics that some app is recording from right now.
-    var inputDevicesInUse: [AudioDeviceID] { get }
+    func inputDevicesInUse(ignoringAudioHijack: Bool) -> [AudioDeviceID]
+    /// Whether the Audio Hijack block has been told to be silent.
+    var isBlockMuted: Bool { get set }
+    var blockStatus: BlockStatus { get }
+    func observeBlock(_ handler: @escaping () -> Void)
     func uid(of device: AudioDeviceID) -> String
     func name(of device: AudioDeviceID) -> String
     func canSetMute(_ device: AudioDeviceID) -> Bool
@@ -32,6 +36,8 @@ protocol AudioHardware: AnyObject {
     func canSetVolume(_ device: AudioDeviceID) -> Bool
     func volume(of device: AudioDeviceID) -> Float?
     func setVolume(_ volume: Float, on device: AudioDeviceID)
+    /// Whether this is the built-in mic and the built-in speakers are playing.
+    func sharesPlayingSpeakers(_ device: AudioDeviceID) -> Bool
     func observeDefaultInputDevice(_ handler: @escaping () -> Void)
     func observeInputDevices(_ handler: @escaping () -> Void)
     func observeDevice(_ device: AudioDeviceID?, _ handler: @escaping () -> Void)
@@ -39,7 +45,8 @@ protocol AudioHardware: AnyObject {
 
 /// Mutes every physical mic that allows it, and reports what is actually true of them.
 /// `state` is always read back from the hardware, never assumed from a write.
-/// Mics that appear or become the default while muted are muted too.
+/// Mics that appear or become the default while muted are muted too, and any we muted are kept muted.
+/// Mics without any control can still be silenced inside Audio Hijack, by the Mute//Check block.
 /// Main thread only.
 final class AudioController {
     static let shared = AudioController(hardware: CoreAudioHardware(), defaults: .standard)
@@ -49,10 +56,14 @@ final class AudioController {
 
     private let hardware: AudioHardware
     private let defaults: UserDefaults
+    private let after: (TimeInterval, @escaping () -> Void) -> Void
     private(set) var state: MicState = .unavailable
     /// Whether to mute the next input device. Survives devices that can't be muted.
     private var keepMuted = false
     private var observedDevice: AudioDeviceID?
+    /// Set when we unmuted during a sound: macOS will bring the mute back when the sound ends.
+    private var expectsRestoredMute = false
+    private var isWaitingForSpeakers = false
     private var knownInputs: Set<AudioDeviceID> = []
     var onChange: ((MicState) -> Void)?
 
@@ -63,14 +74,22 @@ final class AudioController {
         set { defaults.set(newValue.sorted(), forKey: Self.mutedByUsKey) }
     }
 
-    init(hardware: AudioHardware, defaults: UserDefaults) {
+    init(
+        hardware: AudioHardware,
+        defaults: UserDefaults,
+        after: @escaping (TimeInterval, @escaping () -> Void) -> Void = { DispatchQueue.main.asyncAfter(deadline: .now() + $0, execute: $1) }
+    ) {
         self.hardware = hardware
         self.defaults = defaults
+        self.after = after
         knownInputs = Set(hardware.inputDevices)
         hardware.observeDefaultInputDevice { [weak self] in
             self?.refresh()
         }
         hardware.observeInputDevices { [weak self] in
+            self?.refresh()
+        }
+        hardware.observeBlock { [weak self] in
             self?.refresh()
         }
         observeCurrentDevice()
@@ -86,11 +105,14 @@ final class AudioController {
         let others = hardware.inputDevices.filter { $0 != current }
         if muted {
             ([current] + others).forEach(mute)
+            expectsRestoredMute = false
         } else {
+            expectsRestoredMute = hardware.sharesPlayingSpeakers(current)
             write(false, to: current)
             mutedByUs.remove(hardware.uid(of: current))
             others.forEach(release)
         }
+        updateBlock()
         publish(readState())
     }
 
@@ -135,6 +157,7 @@ final class AudioController {
             self?.refresh()
         }
         if keepMuted, let observedDevice { mute(observedDevice) }
+        updateBlock()
         publish(readState())
     }
 
@@ -145,17 +168,61 @@ final class AudioController {
         knownInputs = inputs
         added.forEach(keepMuted ? mute : release)
 
+        // macOS drops the built-in mic's mute whenever the built-in speakers start playing,
+        // even for an alert sound. A mic we muted stays muted until we're asked to unmute it.
+        if keepMuted {
+            let ours = mutedByUs
+            inputs.union([hardware.defaultInputDevice].compactMap { $0 })
+                .filter { ours.contains(hardware.uid(of: $0)) }
+                .forEach(mute)
+        }
+
         // The old device can notify after the default has already moved on, so
         // check for a switch here rather than trusting which listener fired.
         guard hardware.defaultInputDevice == observedDevice else {
+            expectsRestoredMute = false
             observeCurrentDevice()
             return
         }
+        if expectsRestoredMute, let observedDevice, !settleRestoredMute(on: observedDevice) { return }
+
         let newState = readState()
         if newState != state, newState != .unavailable {
             keepMuted = newState.isMuted
         }
-        publish(newState)
+        updateBlock()
+        publish(readState())
+    }
+
+    /// Undoes the mute that macOS restores when a sound ends, but not one from another app.
+    /// Returns false while it's too early to tell which it is.
+    private func settleRestoredMute(on device: AudioDeviceID) -> Bool {
+        let isPlaying = hardware.sharesPlayingSpeakers(device)
+        guard readMuted(device) == true else {
+            expectsRestoredMute = isPlaying
+            return true
+        }
+        guard isPlaying else {
+            expectsRestoredMute = false
+            write(false, to: device)
+            return true
+        }
+        // The mute comes back just before the speakers report that they've stopped.
+        if !isWaitingForSpeakers {
+            isWaitingForSpeakers = true
+            after(0.1) { [weak self] in
+                guard let self else { return }
+                isWaitingForSpeakers = false
+                if hardware.sharesPlayingSpeakers(device) { expectsRestoredMute = false }
+                refresh()
+            }
+        }
+        return false
+    }
+
+    /// Keeps the Audio Hijack block in step with the default mic, however that was muted.
+    private func updateBlock() {
+        hardware.isBlockMuted = keepMuted || hardware.defaultInputDevice.flatMap(readMuted) == true
     }
 
     private func publish(_ newState: MicState) {
@@ -165,10 +232,13 @@ final class AudioController {
     }
 
     private func readState() -> MicState {
-        guard let device = hardware.defaultInputDevice, let muted = readMuted(device) else { return .unavailable }
+        guard let device = hardware.defaultInputDevice else { return .unavailable }
+        let block = hardware.blockStatus
+        // Without a control of its own, the mic can only be muted through the block.
+        guard let muted = readMuted(device) ?? (block == .idle ? nil : keepMuted) else { return .unavailable }
         guard muted else { return .live }
 
-        let live = hardware.inputDevicesInUse.filter { readMuted($0) != true }
+        let live = hardware.inputDevicesInUse(ignoringAudioHijack: block == .silent).filter { readMuted($0) != true }
         return live.isEmpty ? .muted : .exposed(live.map(hardware.name).sorted())
     }
 
@@ -182,6 +252,9 @@ final class AudioController {
 
 /// The real Core Audio implementation of `AudioHardware`.
 final class CoreAudioHardware: AudioHardware {
+    private static let audioHijackBundleID = "com.rogueamoeba.audiohijack"
+
+    private let signal = MuteSignal()
     private var defaultDeviceHandler: (() -> Void)?
     private var deviceListHandler: (() -> Void)?
     private var deviceHandler: (() -> Void)?
@@ -219,11 +292,12 @@ final class CoreAudioHardware: AudioHardware {
         objects(kAudioHardwarePropertyDevices, of: AudioObjectID(kAudioObjectSystemObject)).filter(isPhysicalInput)
     }
 
-    var inputDevicesInUse: [AudioDeviceID] {
+    func inputDevicesInUse(ignoringAudioHijack: Bool) -> [AudioDeviceID] {
         let processes = objects(kAudioHardwarePropertyProcessObjectList, of: AudioObjectID(kAudioObjectSystemObject))
         var inUse: Set<AudioDeviceID> = []
         // Asks each process, because a device also counts as running when it only plays sound.
         for process in processes where number(kAudioProcessPropertyIsRunningInput, of: process) == 1 {
+            if ignoringAudioHijack, string(kAudioProcessPropertyBundleID, of: process) == Self.audioHijackBundleID { continue }
             for device in objects(kAudioProcessPropertyDevices, scope: kAudioObjectPropertyScopeInput, of: process) {
                 // Apps may record through an aggregate; what matters is the mics inside it.
                 let isAggregate = number(kAudioDevicePropertyTransportType, of: device) == kAudioDeviceTransportTypeAggregate
@@ -231,6 +305,17 @@ final class CoreAudioHardware: AudioHardware {
             }
         }
         return inUse.filter(isPhysicalInput)
+    }
+
+    var isBlockMuted: Bool {
+        get { signal.isMuted }
+        set { signal.isMuted = newValue }
+    }
+
+    var blockStatus: BlockStatus { signal.status }
+
+    func observeBlock(_ handler: @escaping () -> Void) {
+        signal.observe(handler)
     }
 
     private func isPhysicalInput(_ device: AudioDeviceID) -> Bool {
@@ -275,6 +360,17 @@ final class CoreAudioHardware: AudioHardware {
         var ids = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
         guard AudioObjectGetPropertyData(object, &address, 0, nil, &size, &ids) == noErr else { return [] }
         return Array(ids.prefix(Int(size) / MemoryLayout<AudioObjectID>.size))
+    }
+
+    func sharesPlayingSpeakers(_ device: AudioDeviceID) -> Bool {
+        func isBuiltIn(_ device: AudioDeviceID) -> Bool {
+            number(kAudioDevicePropertyTransportType, of: device) == kAudioDeviceTransportTypeBuiltIn
+        }
+        return isBuiltIn(device) && objects(kAudioHardwarePropertyDevices, of: AudioObjectID(kAudioObjectSystemObject)).contains {
+            isBuiltIn($0)
+                && !objects(kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeOutput, of: $0).isEmpty
+                && number(kAudioDevicePropertyDeviceIsRunningSomewhere, of: $0) == 1
+        }
     }
 
     func canSetMute(_ device: AudioDeviceID) -> Bool {

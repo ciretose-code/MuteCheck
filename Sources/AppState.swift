@@ -64,9 +64,9 @@ class AppState: ObservableObject {
             self?.micState = state
         }
 
-        // While muted, watch for another app starting to record from a live mic.
-        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
-            if self?.isMuted == true { AudioController.shared.refresh() }
+        // Nothing announces an app starting to record, or an Audio Hijack block that vanished.
+        let timer = Timer(timeInterval: 2, repeats: true) { _ in
+            AudioController.shared.refresh()
         }
         timer.tolerance = 0.5
         RunLoop.main.add(timer, forMode: .common)
