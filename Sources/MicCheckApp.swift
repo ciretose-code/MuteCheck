@@ -9,7 +9,9 @@ struct MicCheckApp: App {
     var body: some Scene {
         Settings {
             VStack(alignment: .leading, spacing: 20) {
-                Text("MicCheck Preferences").font(.title)
+                // The slashes match the overlay's live (green) and muted (red) colors.
+                Text("Mic\(Text("/").foregroundStyle(.green))\(Text("/").foregroundStyle(.red))Check Preferences")
+                    .font(.title)
                 Form {
                     LabeledContent("Toggle Mute:") {
                         ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
@@ -25,9 +27,10 @@ struct MicCheckApp: App {
                 Text("Hold the selected key to temporarily flip your mute state; release to restore it.\n(Requires Accessibility Permissions)")
                     .font(.caption)
                     .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(40)
-            .frame(width: 400, height: 200)
+            .frame(width: 400)
             .onAppear {
                 // LSUIElement (accessory) apps don't activate themselves when opening a
                 // window, so it can open behind whatever's currently focused even though
