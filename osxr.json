@@ -1,0 +1,11 @@
+{
+  "scheme": "MicCheck",
+  "project": "MicCheck.xcodeproj",
+  "appName": "MicCheck",
+  "notaryProfile": "osxr-notary",
+  "versionSource": "plist",
+  "infoPlist": "Info.plist",
+  "releaseBranch": "main",
+  "runTests": false,
+  "minisignPublicKeyURL": "https://ciretose.com/ciretose.pub"
+}

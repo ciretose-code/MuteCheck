@@ -1,7 +1,17 @@
-.DS_Store
+xcuserdata/
+DerivedData/
 .build/
 build/
-DerivedData/
-xcuserdata/
-.superpowers/
+.DS_Store
 .claude/
+.superpowers/
+.worktrees/
+
+# Secrets
+*.p8
+*.p12
+*.pem
+*.key
+
+# Local Apple Team ID — copy from Config/Local.xcconfig.template
+Config/Local.xcconfig
