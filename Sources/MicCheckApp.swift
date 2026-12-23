@@ -13,7 +13,7 @@ struct MicCheckApp: App {
                 Form {
                     LabeledContent("Toggle Mute:") {
                         ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
-                            AppState.shared.toggleMute()
+                            AppState.shared.toggleMute(viaShortcut: true)
                         }
                     }
                     Picker("Hold Key:", selection: $appState.holdToggleKey) {
@@ -43,13 +43,13 @@ struct MicCheckApp: App {
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     var globalMonitor: Any?
-    var holdStartMuteState: Bool?
+    private var settingsObserver: Any?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
 
         GlobalHotKey.shared.register(AppState.shared.toggleMuteShortcut) {
-            AppState.shared.toggleMute()
+            AppState.shared.toggleMute(viaShortcut: true)
         }
 
         // Force the app to request Accessibility permissions if needed (needed for global hold-to-toggle)
@@ -57,22 +57,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         AXIsProcessTrustedWithOptions(options as CFDictionary)
 
         setupHoldToggleMonitor()
+
+        // Disabling or changing the hold key mid-hold must still restore the mic.
+        settingsObserver = NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification, object: nil, queue: .main
+        ) { _ in
+            AppState.shared.holdToToggle.settingsChanged()
+        }
     }
 
     func handleFlagsChanged(_ event: NSEvent) {
-        guard AppState.shared.holdToggleEnabled else { return }
-        let key = AppState.shared.holdToggleKey
-        guard event.keyCode == key.rawValue else { return }
-
-        let isKeyDown = event.modifierFlags.contains(key.modifierFlag)
-        if isKeyDown {
-            let current = AppState.shared.isMuted
-            holdStartMuteState = current
-            AppState.shared.setMute(!current)
-        } else if let priorState = holdStartMuteState {
-            AppState.shared.setMute(priorState)
-            holdStartMuteState = nil
-        }
+        AppState.shared.holdToToggle.flagsChanged(keyCode: event.keyCode, flags: event.modifierFlags)
     }
 
     func setupHoldToggleMonitor() {

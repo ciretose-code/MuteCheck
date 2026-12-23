@@ -23,6 +23,8 @@ class OverlayManager {
                 defer: false
             )
 
+            // ARC owns this window; without this, close() releases it a second time.
+            window.isReleasedWhenClosed = false
             window.isOpaque = false
             window.backgroundColor = .clear
             window.level = .screenSaver
@@ -56,6 +58,7 @@ class OverlayManager {
             defer: false
         )
 
+        window.isReleasedWhenClosed = false
         window.isOpaque = false
         window.backgroundColor = .clear
         window.level = .screenSaver
