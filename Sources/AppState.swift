@@ -44,8 +44,10 @@ class AppState: ObservableObject {
     @AppStorage("glowCornerRadius") var glowCornerRadius: Double = EdgeGlow.defaultCornerRadius
     @AppStorage("toggleMuteShortcut") var toggleMuteShortcut: RecordedShortcut = .default
 
-    /// True only when the hardware confirms the mic is muted.
-    var isMuted: Bool { micState == .muted }
+    /// True only when the hardware confirms the default mic is muted.
+    var isMuted: Bool { micState.isMuted }
+
+    private var inUseTimer: Timer?
 
     private(set) lazy var holdToToggle = HoldToToggle(
         isMuted: { [unowned self] in isMuted },
@@ -61,6 +63,14 @@ class AppState: ObservableObject {
         AudioController.shared.onChange = { [weak self] state in
             self?.micState = state
         }
+
+        // While muted, watch for another app starting to record from a live mic.
+        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
+            if self?.isMuted == true { AudioController.shared.refresh() }
+        }
+        timer.tolerance = 0.5
+        RunLoop.main.add(timer, forMode: .common)
+        inUseTimer = timer
     }
 
     func resetGlow() {

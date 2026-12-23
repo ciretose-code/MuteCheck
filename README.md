@@ -5,14 +5,14 @@ Mute and unmute your Mac's microphone from anywhere, and always see which state 
 ## What it does
 
 - **Global shortcut** — toggle mute from any app (⌘⇧M by default, changeable in Settings).
-- **On-screen status** — a colored fade around the edges of every display and a badge: red **MUTED**, green **MIC HOT**, or orange **CAN'T MUTE** when the input device can't be controlled.
+- **On-screen status** — a colored fade around the edges of every display and a badge: red **MUTED**, green **MIC HOT**, or orange **CAN'T MUTE** when a mic in use can't be controlled.
 - **Adjustable fade** — set the depth, softness and corner radius of the colored edge in Settings.
 - **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute.
-- **Follows your devices** — changes made elsewhere show up, and if you're muted, a newly selected input device is muted too.
+- **Every mic at once** — mutes all your physical mics, not just the default, including any you plug in while muted. Changes made elsewhere show up too.
 
 Mute//Check has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Settings, hide the overlay, or quit.
 
-Microphones without a mute control are muted by setting their input volume to zero.
+Microphones without a mute control are muted by setting their input volume to zero. Some audio interfaces offer neither; Mute//Check can't mute those, and warns you when an app is recording from one while you're muted.
 
 ## Requirements
 
