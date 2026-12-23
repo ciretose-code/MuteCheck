@@ -4,7 +4,7 @@
 
 **Goal:** Remove the menu bar (`MenuBarExtra`) entirely and replace it with an always-visible "Menu" button in the bottom-left corner of every connected display, styled like the existing MIC HOT/MUTED badge but neutral gray, opening the same popup menu on click.
 
-**Architecture:** A new `MenuButtonView` (SwiftUI `Menu` control styled as a capsule) is hosted in a small, non-click-through `NSWindow` created per screen by `OverlayManager`, separate from the existing full-screen click-through overlay window (`OverlayView`, unchanged). `MicCheckApp.swift` drops the `MenuBarExtra` scene, keeping only `Settings`.
+**Architecture:** A new `MenuButtonView` (SwiftUI `Menu` control styled as a capsule) is hosted in a small, non-click-through `NSWindow` created per screen by `OverlayManager`, separate from the existing full-screen click-through overlay window (`OverlayView`, unchanged). `MuteCheckApp.swift` drops the `MenuBarExtra` scene, keeping only `Settings`.
 
 **Tech Stack:** Swift, SwiftUI, AppKit. No new dependencies.
 
@@ -22,7 +22,7 @@
 
 **Files:**
 - Create: `Sources/MenuButtonView.swift`
-- Modify: `MicCheck.xcodeproj/project.pbxproj`
+- Modify: `MuteCheck.xcodeproj/project.pbxproj`
 
 **Interfaces:**
 - Produces: `struct MenuButtonView: View` — a self-contained SwiftUI view with no external parameters (reads `AppState.shared` directly, matching the existing pattern in `OverlayView.swift`).
@@ -90,24 +90,24 @@ Four additions, following the exact pattern already used for `GlobalHotKey.swift
 		FF24B915035DF8C55937FF15 /* MenuButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButtonView.swift; sourceTree = "<group>"; };
 ```
 
-3. Add to the `Sources` group's `children` list (in the `78A6A0352AC5CE07E66A9919 /* Sources */` `PBXGroup`), alphabetically after `GlobalHotKey.swift` and before `MicCheckApp.swift`:
+3. Add to the `Sources` group's `children` list (in the `78A6A0352AC5CE07E66A9919 /* Sources */` `PBXGroup`), alphabetically after `GlobalHotKey.swift` and before `MuteCheckApp.swift`:
 ```
 				CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */,
 				FF24B915035DF8C55937FF15 /* MenuButtonView.swift */,
-				063758B3A88814D96AFFAE75 /* MicCheckApp.swift */,
+				063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */,
 ```
 
 4. Add to the `PBXSourcesBuildPhase` section's `files` list, in the same alphabetical position:
 ```
 				D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */,
 				4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */,
-				82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */,
+				82266DF16B8C3B4340EAD298 /* MuteCheckApp.swift in Sources */,
 ```
 
 - [ ] **Step 3: Build to verify it compiles**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`.
 
@@ -202,7 +202,7 @@ class OverlayManager {
 - [ ] **Step 2: Build to verify it compiles**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`.
 
@@ -211,14 +211,14 @@ Expected: `** BUILD SUCCEEDED **`.
 ### Task 3: Remove the menu bar (`MenuBarExtra`)
 
 **Files:**
-- Modify: `Sources/MicCheckApp.swift` (whole file)
+- Modify: `Sources/MuteCheckApp.swift` (whole file)
 
 **Interfaces:**
 - Consumes: nothing new (the `Settings` scene and `AppDelegate` are unchanged from their current state).
 
 This is the task that actually removes the menu bar icon — after this task, the app has no menu bar presence at all, and the only way to reach the popup menu is the new Menu button windows from Task 2.
 
-- [ ] **Step 1: Rewrite `Sources/MicCheckApp.swift`**
+- [ ] **Step 1: Rewrite `Sources/MuteCheckApp.swift`**
 
 Replace the entire file with:
 
@@ -227,14 +227,14 @@ import SwiftUI
 import AppKit
 
 @main
-struct MicCheckApp: App {
+struct MuteCheckApp: App {
     @StateObject private var appState = AppState.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
         Settings {
             VStack(alignment: .leading, spacing: 20) {
-                Text("MicCheck Preferences").font(.title)
+                Text("MuteCheck Preferences").font(.title)
                 Form {
                     LabeledContent("Toggle Mute:") {
                         ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
@@ -316,7 +316,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 - [ ] **Step 2: Build to verify it compiles**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`.
 
@@ -333,18 +333,18 @@ Expected: no output.
 **Files:** none (behavioral verification only)
 
 **Interfaces:**
-- Consumes: the built `MicCheck.app` from Task 3.
+- Consumes: the built `MuteCheck.app` from Task 3.
 
 - [ ] **Step 1: Build and launch**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
-Launch the built app (find its path via `xcodebuild -showBuildSettings` → `BUILT_PRODUCTS_DIR`, then `open <path>/MicCheck.app`).
+Launch the built app (find its path via `xcodebuild -showBuildSettings` → `BUILT_PRODUCTS_DIR`, then `open <path>/MuteCheck.app`).
 
 - [ ] **Step 2: Verify no menu bar icon**
 
-Check the menu bar — confirm there is no MicCheck icon anywhere in it.
+Check the menu bar — confirm there is no MuteCheck icon anywhere in it.
 
 - [ ] **Step 3: Verify the Menu button appears and is always visible**
 

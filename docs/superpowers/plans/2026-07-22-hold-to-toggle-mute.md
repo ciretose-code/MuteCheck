@@ -4,7 +4,7 @@
 
 **Goal:** Replace the hardcoded Right-Option-only push-to-talk feature with a configurable hold-to-toggle mode that flips whatever the current mute state is while held, and restores it on release.
 
-**Architecture:** A new `HoldToggleKey` enum (in `AppState.swift`) maps each of the 8 left/right modifier keys to its macOS virtual keycode and `NSEvent.ModifierFlags`. `AppState` persists which key is selected and whether the feature is enabled. `AppDelegate` (in `MicCheckApp.swift`) consolidates its two duplicate `NSEvent` monitors into one shared `handleFlagsChanged` method backed by one `holdStartMuteState` property, so press/release tracking can't desync between the global and local monitors. The menu bar `Toggle` and a new `Picker` in Preferences expose enable/disable and key selection.
+**Architecture:** A new `HoldToggleKey` enum (in `AppState.swift`) maps each of the 8 left/right modifier keys to its macOS virtual keycode and `NSEvent.ModifierFlags`. `AppState` persists which key is selected and whether the feature is enabled. `AppDelegate` (in `MuteCheckApp.swift`) consolidates its two duplicate `NSEvent` monitors into one shared `handleFlagsChanged` method backed by one `holdStartMuteState` property, so press/release tracking can't desync between the global and local monitors. The menu bar `Toggle` and a new `Picker` in Preferences expose enable/disable and key selection.
 
 **Tech Stack:** Swift, SwiftUI, AppKit (`NSEvent`), `@AppStorage`. No new dependencies.
 
@@ -14,7 +14,7 @@
 - This directory is not a git repository — skip all `git add`/`git commit` steps in this plan; use the build check as the per-task completion gate instead.
 - No `project.yml` change is needed (no new files are added, `Sources` is globbed by XcodeGen already) — do not run `xcodegen generate`.
 - Renaming `pushToTalkEnabled` → `holdToggleEnabled` changes the `@AppStorage` key; any previously persisted value is abandoned and resets to the default (`false`). This is expected and acceptable per the spec.
-- `AppState.swift` and `MicCheckApp.swift` are tightly coupled by this rename — the project will not compile with only one of the two files updated. Because of this, Task 1 below intentionally edits both files together before the first build check, rather than splitting them into separately-buildable tasks.
+- `AppState.swift` and `MuteCheckApp.swift` are tightly coupled by this rename — the project will not compile with only one of the two files updated. Because of this, Task 1 below intentionally edits both files together before the first build check, rather than splitting them into separately-buildable tasks.
 
 ---
 
@@ -22,7 +22,7 @@
 
 **Files:**
 - Modify: `Sources/AppState.swift` (whole file)
-- Modify: `Sources/MicCheckApp.swift` (whole file)
+- Modify: `Sources/MuteCheckApp.swift` (whole file)
 
 **Interfaces:**
 - Produces: `enum HoldToggleKey: Int, CaseIterable, Identifiable` with `.rawValue: Int` (macOS virtual keycode), `.modifierFlag: NSEvent.ModifierFlags`, `.displayName: String`, and cases `.leftOption`, `.rightOption`, `.leftCommand`, `.rightCommand`, `.leftShift`, `.rightShift`, `.leftControl`, `.rightControl`.
@@ -100,7 +100,7 @@ class AppState: ObservableObject {
 }
 ```
 
-- [ ] **Step 2: Rewrite `Sources/MicCheckApp.swift`**
+- [ ] **Step 2: Rewrite `Sources/MuteCheckApp.swift`**
 
 Replace the entire file with:
 
@@ -114,12 +114,12 @@ extension KeyboardShortcuts.Name {
 }
 
 @main
-struct MicCheckApp: App {
+struct MuteCheckApp: App {
     @StateObject private var appState = AppState.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("MicCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
+        MenuBarExtra("MuteCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
             Toggle("Muted", isOn: Binding(
                 get: { appState.isMuted },
                 set: { appState.setMute($0) }
@@ -137,7 +137,7 @@ struct MicCheckApp: App {
 
         Settings {
             VStack(alignment: .leading, spacing: 20) {
-                Text("MicCheck Preferences").font(.title)
+                Text("MuteCheck Preferences").font(.title)
                 Form {
                     KeyboardShortcuts.Recorder("Toggle Mute:", name: .toggleMute)
                     Picker("Hold Key:", selection: $appState.holdToggleKey) {
@@ -208,7 +208,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 Run:
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`, no references to `pushToTalkEnabled` or `setupPushToTalkMonitor` remaining anywhere (both were fully replaced in Steps 1–2).
 
@@ -225,12 +225,12 @@ Expected after fix: no output.
 **Files:** none (behavioral verification only)
 
 **Interfaces:**
-- Consumes: the built `MicCheck.app` from Task 1.
+- Consumes: the built `MuteCheck.app` from Task 1.
 
 - [ ] **Step 1: Build and launch**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Then launch the built app (via Xcode's Run button, or open the built `.app` from the DerivedData products folder). Look for the mic icon in the menu bar — the app is `LSUIElement` so it will not appear in the Dock or Cmd+Tab.
 

@@ -62,7 +62,7 @@ If the mute state changes through some other path while the key is held (menu to
 - Rename `@AppStorage("pushToTalkEnabled") var pushToTalkEnabled: Bool` → `@AppStorage("holdToggleEnabled") var holdToggleEnabled: Bool = false`. This is a storage-key rename; any previously persisted value under the old key is abandoned and the setting resets to its default (`false`). Acceptable since this feature hasn't shipped to other users yet.
 - New: `@AppStorage("holdToggleKey") var holdToggleKey: HoldToggleKey = .rightOption`. `@AppStorage` supports `RawRepresentable` types with an `Int` raw value directly, so no manual encode/decode is needed.
 
-## Key Detection Changes (`Sources/MicCheckApp.swift`, `AppDelegate`)
+## Key Detection Changes (`Sources/MuteCheckApp.swift`, `AppDelegate`)
 
 Today, `setupPushToTalkMonitor()` registers a global `NSEvent` monitor and a local `NSEvent` monitor, each with its own independent closure duplicating the same hardcoded `keyCode == 61` check and mute logic.
 
@@ -92,7 +92,7 @@ Both the global and local monitors call `handleFlagsChanged(event)` (the local m
 
 ## UI Changes
 
-**`MicCheckApp.swift` — MenuBarExtra dropdown:**
+**`MuteCheckApp.swift` — MenuBarExtra dropdown:**
 Replace:
 ```swift
 Toggle("Push-To-Talk Mode (Right Option)", isOn: $appState.pushToTalkEnabled)
@@ -102,7 +102,7 @@ with:
 Toggle("Hold-to-Toggle Mute (\(appState.holdToggleKey.displayName))", isOn: $appState.holdToggleEnabled)
 ```
 
-**`MicCheckApp.swift` — Preferences (`Settings` scene):**
+**`MuteCheckApp.swift` — Preferences (`Settings` scene):**
 Add a picker next to the existing `KeyboardShortcuts.Recorder`:
 ```swift
 Picker("Hold Key:", selection: $appState.holdToggleKey) {

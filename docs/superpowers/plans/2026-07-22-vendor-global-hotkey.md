@@ -2,17 +2,17 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Remove the `KeyboardShortcuts` SwiftPM dependency and replace it with a small, purpose-built implementation of exactly what MicCheck uses: one fixed, user-recordable global shortcut (default `⌘⇧M`) that toggles mute on key-up.
+**Goal:** Remove the `KeyboardShortcuts` SwiftPM dependency and replace it with a small, purpose-built implementation of exactly what MuteCheck uses: one fixed, user-recordable global shortcut (default `⌘⇧M`) that toggles mute on key-up.
 
-**Architecture:** A new `Sources/GlobalHotKey.swift` provides `RecordedShortcut` (a persistable value type), `GlobalHotKey` (a singleton wrapping Carbon's `RegisterEventHotKey`/`UnregisterEventHotKey`/`InstallEventHandler` — the same permission-free mechanism the removed package used internally, sized down to one shortcut), and `ShortcutRecorderView` (a minimal SwiftUI capture control). `AppState` persists the chosen shortcut via `@AppStorage`. `MicCheckApp.swift` and `project.pbxproj` are updated together to fully remove the old package.
+**Architecture:** A new `Sources/GlobalHotKey.swift` provides `RecordedShortcut` (a persistable value type), `GlobalHotKey` (a singleton wrapping Carbon's `RegisterEventHotKey`/`UnregisterEventHotKey`/`InstallEventHandler` — the same permission-free mechanism the removed package used internally, sized down to one shortcut), and `ShortcutRecorderView` (a minimal SwiftUI capture control). `AppState` persists the chosen shortcut via `@AppStorage`. `MuteCheckApp.swift` and `project.pbxproj` are updated together to fully remove the old package.
 
 **Tech Stack:** Swift, SwiftUI, AppKit, `Carbon.HIToolbox` (new import). No SwiftPM dependencies remain after this change.
 
 ## Global Constraints
 
 - No automated test target exists in this project — verification is build success (`xcodebuild`) plus the manual walkthrough in Task 3.
-- `xcodegen`/`project.yml` no longer exist in this project — `MicCheck.xcodeproj/project.pbxproj` is hand-maintained directly; edit it with precise text replacement, not `xcodegen generate`.
-- `Sources/AppState.swift`, `Sources/MicCheckApp.swift`, and `MicCheck.xcodeproj/project.pbxproj` must all change together in Task 2 — the project will not compile with only some of them updated, because removing `import KeyboardShortcuts` requires the package to already be gone from the pbxproj (or vice versa: removing the pbxproj entries first breaks the still-present `import KeyboardShortcuts`/`KeyboardShortcuts.Recorder` usages). Task 2 intentionally edits all three before the first build check.
+- `xcodegen`/`project.yml` no longer exist in this project — `MuteCheck.xcodeproj/project.pbxproj` is hand-maintained directly; edit it with precise text replacement, not `xcodegen generate`.
+- `Sources/AppState.swift`, `Sources/MuteCheckApp.swift`, and `MuteCheck.xcodeproj/project.pbxproj` must all change together in Task 2 — the project will not compile with only some of them updated, because removing `import KeyboardShortcuts` requires the package to already be gone from the pbxproj (or vice versa: removing the pbxproj entries first breaks the still-present `import KeyboardShortcuts`/`KeyboardShortcuts.Recorder` usages). Task 2 intentionally edits all three before the first build check.
 - Do not migrate the previously-persisted `KeyboardShortcuts`-managed shortcut value — resetting to the `⌘⇧M` default is accepted, matching the earlier `pushToTalkEnabled` → `holdToggleEnabled` precedent in this project.
 - Carbon's `RegisterEventHotKey` does not require Accessibility permission — do not add any new permission request for this feature. (The app already requests Accessibility separately, for the unrelated hold-to-toggle-mute feature.)
 
@@ -227,7 +227,7 @@ struct ShortcutRecorderView: View {
 
 Run:
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`. The existing `KeyboardShortcuts`-based code is untouched at this point, so this only proves the new file itself compiles cleanly (unused-but-valid Swift is not an error).
 
@@ -241,9 +241,9 @@ If it fails, the most likely causes are:
 
 **Files:**
 - Modify: `Sources/AppState.swift`
-- Modify: `Sources/MicCheckApp.swift` (whole file)
-- Modify: `MicCheck.xcodeproj/project.pbxproj`
-- Delete: `MicCheck.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+- Modify: `Sources/MuteCheckApp.swift` (whole file)
+- Modify: `MuteCheck.xcodeproj/project.pbxproj`
+- Delete: `MuteCheck.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
 - Modify: `CLAUDE.md`
 
 **Interfaces:**
@@ -258,7 +258,7 @@ In the `AppState` class, add this line alongside the other `@AppStorage` propert
     @AppStorage("toggleMuteShortcut") var toggleMuteShortcut: RecordedShortcut = .default
 ```
 
-- [ ] **Step 2: Rewrite `Sources/MicCheckApp.swift`**
+- [ ] **Step 2: Rewrite `Sources/MuteCheckApp.swift`**
 
 Replace the entire file with:
 
@@ -267,12 +267,12 @@ import SwiftUI
 import AppKit
 
 @main
-struct MicCheckApp: App {
+struct MuteCheckApp: App {
     @StateObject private var appState = AppState.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("MicCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
+        MenuBarExtra("MuteCheck", systemImage: appState.isMuted ? "mic.slash.fill" : "mic.fill") {
             Toggle("Muted", isOn: Binding(
                 get: { appState.isMuted },
                 set: { appState.setMute($0) }
@@ -290,7 +290,7 @@ struct MicCheckApp: App {
 
         Settings {
             VStack(alignment: .leading, spacing: 20) {
-                Text("MicCheck Preferences").font(.title)
+                Text("MuteCheck Preferences").font(.title)
                 Form {
                     LabeledContent("Toggle Mute:") {
                         ShortcutRecorderView(shortcut: $appState.toggleMuteShortcut) {
@@ -360,7 +360,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 }
 ```
 
-- [ ] **Step 3: Remove `KeyboardShortcuts` from `MicCheck.xcodeproj/project.pbxproj`**
+- [ ] **Step 3: Remove `KeyboardShortcuts` from `MuteCheck.xcodeproj/project.pbxproj`**
 
 Six exact removals (verify each still matches before removing — the surrounding file is otherwise untouched by this plan):
 
@@ -374,7 +374,7 @@ Six exact removals (verify each still matches before removing — the surroundin
 				06D625DF5626BAA9D16CA08F /* KeyboardShortcuts in Frameworks */,
 ```
 
-3. Remove this line from the `MicCheck` target's `packageProductDependencies` list (in `PBXNativeTarget`):
+3. Remove this line from the `MuteCheck` target's `packageProductDependencies` list (in `PBXNativeTarget`):
 ```
 				8E89EE586706D75E71072C09 /* KeyboardShortcuts */,
 ```
@@ -413,33 +413,33 @@ If this was the only entry, leave `packageReferences = ();` as an empty list rat
 
 After these six removals, confirm no `KeyboardShortcuts` string remains anywhere in the file:
 ```bash
-grep -n "KeyboardShortcuts" MicCheck.xcodeproj/project.pbxproj
+grep -n "KeyboardShortcuts" MuteCheck.xcodeproj/project.pbxproj
 ```
 Expected: no output.
 
 - [ ] **Step 4: Delete the stale `Package.resolved`**
 
 ```bash
-rm MicCheck.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+rm MuteCheck.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 ```
 
 (It currently pins only `KeyboardShortcuts` — with no packages left in the project, it's stale as of Step 3.)
 
 - [ ] **Step 5: Update `CLAUDE.md`'s Dependencies section**
 
-Find the `## Dependencies` section (it currently reads roughly: `- [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) (SwiftPM dependency, declared directly in \`MicCheck.xcodeproj\`) — provides the global hotkey recorder UI and hotkey registration...`). Replace the section body with:
+Find the `## Dependencies` section (it currently reads roughly: `- [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) (SwiftPM dependency, declared directly in \`MuteCheck.xcodeproj\`) — provides the global hotkey recorder UI and hotkey registration...`). Replace the section body with:
 
 ```markdown
 ## Dependencies
 
-None. `Sources/GlobalHotKey.swift` implements global hotkey registration directly via Carbon's `RegisterEventHotKey`/`InstallEventHandler` (the same mechanism the previously-used `KeyboardShortcuts` package relied on internally, sized down to MicCheck's single fixed shortcut).
+None. `Sources/GlobalHotKey.swift` implements global hotkey registration directly via Carbon's `RegisterEventHotKey`/`InstallEventHandler` (the same mechanism the previously-used `KeyboardShortcuts` package relied on internally, sized down to MuteCheck's single fixed shortcut).
 ```
 
 - [ ] **Step 6: Build to verify it compiles**
 
 Run:
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 Expected: `** BUILD SUCCEEDED **`.
 
@@ -456,14 +456,14 @@ Expected: no output.
 **Files:** none (behavioral verification only)
 
 **Interfaces:**
-- Consumes: the built `MicCheck.app` from Task 2.
+- Consumes: the built `MuteCheck.app` from Task 2.
 
 - [ ] **Step 1: Build and launch**
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
-Then launch the built app (find its path via `xcodebuild -showBuildSettings` → `BUILT_PRODUCTS_DIR`, then `open <path>/MicCheck.app`). Look for the mic icon in the menu bar.
+Then launch the built app (find its path via `xcodebuild -showBuildSettings` → `BUILT_PRODUCTS_DIR`, then `open <path>/MuteCheck.app`). Look for the mic icon in the menu bar.
 
 - [ ] **Step 2: Verify default shortcut**
 

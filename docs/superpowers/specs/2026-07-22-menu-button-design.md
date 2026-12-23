@@ -38,7 +38,7 @@ In the same per-screen loop that creates the existing overlay window, also creat
 
 `Sources/OverlayView.swift` is **unchanged** — it keeps its existing `overlayEnabled`-gated border/badge behavior; the Menu button is a fully separate view/window.
 
-### `Sources/MicCheckApp.swift` changes
+### `Sources/MuteCheckApp.swift` changes
 
 - Remove the `MenuBarExtra` scene entirely, along with the `appState.isMuted ? "mic.slash.fill" : "mic.fill"` menu bar icon (fully redundant with the badge, which already shows the same icon + state).
 - `body` becomes just the `Settings` scene (unchanged internally, including the existing `.onAppear { NSApp.activate() }` fix).
