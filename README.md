@@ -31,6 +31,8 @@ shasum -a 256 -c SHA256SUMS
 
 ## Permissions
 
+MicCheck never records or listens to audio; it only reads and changes the input device's mute and volume settings. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
+
 Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. MicCheck asks for it only when you turn that feature on.
 
 ## Building from source
@@ -45,7 +47,13 @@ cp Config/Local.xcconfig.template Config/Local.xcconfig
 open MicCheck.xcodeproj
 ```
 
+Build and run the `MicCheck` scheme.
+
 `Config/Local.xcconfig` is gitignored so Team IDs stay out of the repo.
+
+## Releasing
+
+Maintainers release with the [`osxr` toolkit](https://github.com/ciretose-code/osxr-skills), configured in `osxr.json`. It needs a Developer ID certificate, a notary profile, and a minisign key. From a clean, synced `main`, do a dry run with `/osxr:release`, then `/osxr:release --apply` to notarize and publish.
 
 ## License
 
