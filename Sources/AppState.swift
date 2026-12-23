@@ -71,7 +71,6 @@ class AppState: ObservableObject {
         // Nothing announces an app starting to record, or an Audio Hijack block that vanished.
         let timer = Timer(timeInterval: 2, repeats: true) { _ in
             AudioController.shared.refresh()
-            AccessibilityStatus.shared.refresh()
         }
         timer.tolerance = 0.5
         RunLoop.main.add(timer, forMode: .common)
@@ -175,71 +174,5 @@ final class HoldToToggle {
         guard let prior = hold?.priorMuted else { return }
         hold = nil
         setMute(prior)
-    }
-}
-
-/// Whether macOS lets this app see modifier keys pressed in other apps, which hold-to-toggle needs.
-/// macOS doesn't announce changes, so `AppState` calls `refresh()` on its timer.
-final class AccessibilityStatus: ObservableObject {
-    static let shared = AccessibilityStatus(
-        isTrusted: { AXIsProcessTrusted() },
-        request: {
-            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
-            AXIsProcessTrustedWithOptions(options as CFDictionary)
-        },
-        openSettings: {
-            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
-        }
-    )
-
-    @Published private(set) var isEnabled: Bool
-    var onGranted: (() -> Void)?
-
-    private let isTrusted: () -> Bool
-    private let request: () -> Void
-    private let openSettings: () -> Void
-
-    init(isTrusted: @escaping () -> Bool, request: @escaping () -> Void, openSettings: @escaping () -> Void) {
-        self.isTrusted = isTrusted
-        self.request = request
-        self.openSettings = openSettings
-        isEnabled = isTrusted()
-    }
-
-    func refresh() {
-        let trusted = isTrusted()
-        guard trusted != isEnabled else { return }
-        isEnabled = trusted
-        if trusted { onGranted?() }
-    }
-
-    /// Asking first adds the app to the list in System Settings, so there is a switch to turn on.
-    func enable() {
-        refresh()
-        guard !isEnabled else { return }
-        request()
-        openSettings()
-    }
-
-    func prompt() { request() }
-}
-
-/// Asks for Accessibility access only once hold-to-toggle is actually in use.
-final class AccessibilityPrompter {
-    private let isHoldEnabled: () -> Bool
-    private let isTrusted: () -> Bool
-    private let prompt: () -> Void
-    private var hasPrompted = false
-
-    init(isHoldEnabled: @escaping () -> Bool, isTrusted: @escaping () -> Bool, prompt: @escaping () -> Void) {
-        self.isHoldEnabled = isHoldEnabled
-        self.isTrusted = isTrusted
-        self.prompt = prompt
-    }
-
-    func promptIfNeeded() {
-        guard !hasPrompted, isHoldEnabled(), !isTrusted() else { return }
-        hasPrompted = true
-        prompt()
     }
 }
