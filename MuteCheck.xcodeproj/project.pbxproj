@@ -7,21 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0A1F2000000000000000001 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7BD952B530117EBB00E9BAFC /* AppIcon.icon */; };
+		4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B915035DF8C55937FF15 /* MenuButtonView.swift */; };
 		72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */; };
 		7E018191B63C2F86649B1F74 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C38555B5944EE06687846D2 /* AppState.swift */; };
 		82266DF16B8C3B4340EAD298 /* MuteCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */; };
-		4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B915035DF8C55937FF15 /* MenuButtonView.swift */; };
 		D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */; };
 		ED044C9D150EF162839E4A4F /* OverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E766028AD65F6899B3471119 /* OverlayManager.swift */; };
 		FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F328A33BECE84CD1909A6C48 /* AudioController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		C0A1F1000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
 		063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteCheckApp.swift; sourceTree = "<group>"; };
 		7BD952B530117EBB00E9BAFC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		9C38555B5944EE06687846D2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		A3571C18FC531BFD3C6574FC /* MuteCheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuteCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0A1F1000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
 		CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
 		CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
 		E766028AD65F6899B3471119 /* OverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayManager.swift; sourceTree = "<group>"; };
@@ -87,6 +88,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MuteCheck" */;
 			buildPhases = (
+				C0A1F2000000000000000002 /* Resources */,
 				051A966E06BE3D9C63EB6747 /* Sources */,
 				D85E2408A5C46800CCC3511F /* Frameworks */,
 			);
@@ -108,7 +110,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2660;
+				LastUpgradeCheck = 2730;
 			};
 			buildConfigurationList = C5550011F2EAE922A6E21640 /* Build configuration list for PBXProject "MuteCheck" */;
 			developmentRegion = en;
@@ -130,6 +132,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C0A1F2000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0A1F2000000000000000001 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		051A966E06BE3D9C63EB6747 /* Sources */ = {
@@ -154,6 +167,7 @@
 			baseConfigurationReference = C0A1F1000000000000000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -219,15 +233,17 @@
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
-				VERSIONING_SYSTEM = "apple-generic";
+				INFOPLIST_KEY_CFBundleDisplayName = "Mute//Check";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
@@ -236,6 +252,7 @@
 			baseConfigurationReference = C0A1F1000000000000000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -308,15 +325,17 @@
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
-				VERSIONING_SYSTEM = "apple-generic";
+				INFOPLIST_KEY_CFBundleDisplayName = "Mute//Check";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};

@@ -18,7 +18,7 @@ There is no CLI test target. To build:
 xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 
-Or open `MuteCheck.xcodeproj` in Xcode and run the `MuteCheck` scheme (Debug config uses macOS 14.0+ as the deployment target). The app is a `LSUIElement` background app — when run it will not show a Dock icon; look for the Menu button in the bottom-left corner of each display.
+Or open `MuteCheck.xcodeproj` in Xcode and run the `MuteCheck` scheme (Debug config uses macOS 26.0 as the deployment target). The app is a `LSUIElement` background app — when run it will not show a Dock icon; look for the Menu button in the bottom-left corner of each display.
 
 There are currently no automated tests in this repo.
 

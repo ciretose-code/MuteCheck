@@ -31,7 +31,7 @@ Thanks for your interest in contributing. This is a small personal project, but 
 - Keep PRs focused — one fix or feature per PR
 - Include a clear description of what changed and why
 - If fixing a bug, describe how to reproduce it
-- Test on macOS 14+ before submitting
+- Test on macOS 26+ before submitting
 
 ## Reporting issues
 
