@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */; };
 		7E018191B63C2F86649B1F74 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C38555B5944EE06687846D2 /* AppState.swift */; };
-		82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063758B3A88814D96AFFAE75 /* MicCheckApp.swift */; };
+		82266DF16B8C3B4340EAD298 /* MuteCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */; };
 		4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B915035DF8C55937FF15 /* MenuButtonView.swift */; };
 		D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */; };
 		ED044C9D150EF162839E4A4F /* OverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E766028AD65F6899B3471119 /* OverlayManager.swift */; };
@@ -18,10 +18,10 @@
 
 /* Begin PBXFileReference section */
 		C0A1F1000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
-		063758B3A88814D96AFFAE75 /* MicCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicCheckApp.swift; sourceTree = "<group>"; };
+		063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteCheckApp.swift; sourceTree = "<group>"; };
 		7BD952B530117EBB00E9BAFC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		9C38555B5944EE06687846D2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		A3571C18FC531BFD3C6574FC /* MicCheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3571C18FC531BFD3C6574FC /* MuteCheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuteCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
 		CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
 		E766028AD65F6899B3471119 /* OverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayManager.swift; sourceTree = "<group>"; };
@@ -47,7 +47,7 @@
 				F328A33BECE84CD1909A6C48 /* AudioController.swift */,
 				CD60E88D6A8006703C1F61BF /* GlobalHotKey.swift */,
 				FF24B915035DF8C55937FF15 /* MenuButtonView.swift */,
-				063758B3A88814D96AFFAE75 /* MicCheckApp.swift */,
+				063758B3A88814D96AFFAE75 /* MuteCheckApp.swift */,
 				E766028AD65F6899B3471119 /* OverlayManager.swift */,
 				CCC8713BB0A1AA9E245A71DA /* OverlayView.swift */,
 			);
@@ -65,7 +65,7 @@
 		EE09D6BC092B09FA8E907042 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A3571C18FC531BFD3C6574FC /* MicCheck.app */,
+				A3571C18FC531BFD3C6574FC /* MuteCheck.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,9 +83,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F09320BE239ED644E41E7368 /* MicCheck */ = {
+		F09320BE239ED644E41E7368 /* MuteCheck */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MicCheck" */;
+			buildConfigurationList = 35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MuteCheck" */;
 			buildPhases = (
 				051A966E06BE3D9C63EB6747 /* Sources */,
 				D85E2408A5C46800CCC3511F /* Frameworks */,
@@ -94,11 +94,11 @@
 			);
 			dependencies = (
 			);
-			name = MicCheck;
+			name = MuteCheck;
 			packageProductDependencies = (
 			);
-			productName = MicCheck;
-			productReference = A3571C18FC531BFD3C6574FC /* MicCheck.app */;
+			productName = MuteCheck;
+			productReference = A3571C18FC531BFD3C6574FC /* MuteCheck.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -110,7 +110,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2660;
 			};
-			buildConfigurationList = C5550011F2EAE922A6E21640 /* Build configuration list for PBXProject "MicCheck" */;
+			buildConfigurationList = C5550011F2EAE922A6E21640 /* Build configuration list for PBXProject "MuteCheck" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -126,7 +126,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F09320BE239ED644E41E7368 /* MicCheck */,
+				F09320BE239ED644E41E7368 /* MuteCheck */,
 			);
 		};
 /* End PBXProject section */
@@ -140,7 +140,7 @@
 				FB4A7B1DFBD55230D05A0D33 /* AudioController.swift in Sources */,
 				D2CE90FDB664E913986C9AF3 /* GlobalHotKey.swift in Sources */,
 				4A9620F75E00B1417CB88600 /* MenuButtonView.swift in Sources */,
-				82266DF16B8C3B4340EAD298 /* MicCheckApp.swift in Sources */,
+				82266DF16B8C3B4340EAD298 /* MuteCheckApp.swift in Sources */,
 				ED044C9D150EF162839E4A4F /* OverlayManager.swift in Sources */,
 				72A3BA03203859BBA2F1A07E /* OverlayView.swift in Sources */,
 			);
@@ -225,7 +225,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.miccheck.MicCheck;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
@@ -314,7 +314,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.miccheck.MicCheck;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
@@ -323,7 +323,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MicCheck" */ = {
+		35640D8D95A871C7E4C855E3 /* Build configuration list for PBXNativeTarget "MuteCheck" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CC6FA677923A1D335E258DC8 /* Debug */,
@@ -332,7 +332,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		C5550011F2EAE922A6E21640 /* Build configuration list for PBXProject "MicCheck" */ = {
+		C5550011F2EAE922A6E21640 /* Build configuration list for PBXProject "MuteCheck" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				84D79A0B1A74387FA80252B6 /* Debug */,

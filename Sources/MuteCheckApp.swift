@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 @main
-struct MicCheckApp: App {
+struct MuteCheckApp: App {
     @StateObject private var appState = AppState.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
@@ -10,7 +10,7 @@ struct MicCheckApp: App {
         Settings {
             VStack(alignment: .leading, spacing: 20) {
                 // The slashes match the overlay's live (green) and muted (red) colors.
-                Text("Mic\(Text("/").foregroundStyle(.green))\(Text("/").foregroundStyle(.red))Check Preferences")
+                Text("Mute\(Text("/").foregroundStyle(.green))\(Text("/").foregroundStyle(.red))Check Preferences")
                     .font(.title)
                 Form {
                     LabeledContent("Toggle Mute:") {

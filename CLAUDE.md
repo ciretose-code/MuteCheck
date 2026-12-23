@@ -4,21 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-MicCheck is a macOS menu bar utility (`LSUIElement`, no Dock icon) that lets a user mute/unmute their default microphone system-wide via a global keyboard shortcut, with an optional full-screen colored border overlay (red/green) showing current mute state, and an optional hold-to-toggle mode bound to a configurable modifier key.
+MuteCheck is a macOS menu bar utility (`LSUIElement`, no Dock icon) that lets a user mute/unmute their default microphone system-wide via a global keyboard shortcut, with an optional full-screen colored border overlay (red/green) showing current mute state, and an optional hold-to-toggle mode bound to a configurable modifier key.
 
 ## Build system
 
-`MicCheck.xcodeproj` is maintained directly (no XcodeGen/`project.yml` — that was removed; the project file is hand-edited in Xcode). Adding a new `.swift` file under `Sources/` requires adding it to the Xcode project/target manually (via Xcode, or by editing `project.pbxproj`), since there's no glob-based generation step anymore.
+`MuteCheck.xcodeproj` is maintained directly (no XcodeGen/`project.yml` — that was removed; the project file is hand-edited in Xcode). Adding a new `.swift` file under `Sources/` requires adding it to the Xcode project/target manually (via Xcode, or by editing `project.pbxproj`), since there's no glob-based generation step anymore.
 
 ### Building / running
 
 There is no CLI test target. To build:
 
 ```bash
-xcodebuild -project MicCheck.xcodeproj -scheme MicCheck -configuration Debug build
+xcodebuild -project MuteCheck.xcodeproj -scheme MuteCheck -configuration Debug build
 ```
 
-Or open `MicCheck.xcodeproj` in Xcode and run the `MicCheck` scheme (Debug config uses macOS 14.0+ as the deployment target). The app is a `LSUIElement` background app — when run it will not show a Dock icon; look for the Menu button in the bottom-left corner of each display.
+Or open `MuteCheck.xcodeproj` in Xcode and run the `MuteCheck` scheme (Debug config uses macOS 14.0+ as the deployment target). The app is a `LSUIElement` background app — when run it will not show a Dock icon; look for the Menu button in the bottom-left corner of each display.
 
 There are currently no automated tests in this repo.
 
@@ -32,7 +32,7 @@ Everything lives in `Sources/` as a small set of singletons wired together throu
 
 - **`AudioController`** (`Sources/AudioController.swift`) — tracks the default input device and publishes a `MicState` (`muted`, `live`, `unavailable`) through `onChange`. The state is always read back from the hardware, never assumed from a write. It listens for default-device, mute, and volume changes, so changes made outside the app propagate. If the user was muted, a newly selected default input device is muted too. Devices without a settable mute fall back to input volume 0, with the previous level saved in `UserDefaults` by device UID. All Core Audio calls are in `CoreAudioHardware` (same file), behind the `AudioHardware` protocol.
 - **`AppState`** (`Sources/AppState.swift`) — the single `ObservableObject` source of truth (`AppState.shared`) that SwiftUI views bind to. Wraps `AudioController.shared`, publishes `micState` (with `isMuted` derived from it), and persists `holdToggleEnabled`/`holdToggleKey`/`overlayEnabled` via `@AppStorage`. Also defines `HoldToggleKey`, an 8-case enum (Left/Right × Option/Command/Shift/Control) mapping each modifier to its macOS virtual keycode and `NSEvent.ModifierFlags`. `toggleMute()`/`setMute(_:)` are the only mutation entry points — they ask `AudioController`, which reports the resulting state back to `AppState` on the main thread.
-- **`MicCheckApp`** (`Sources/MicCheckApp.swift`) — app entry point. Defines a `Settings` scene (Preferences window with the `ShortcutRecorderView` and a `Picker` for `HoldToggleKey`). The `AppDelegate` (`NSApplicationDelegate`) does the non-declarative setup on launch: registers the overlay windows, wires the global `toggleMute` hotkey via `GlobalHotKey.shared.register(_:onKeyUp:)`, requests Accessibility permission only once hold-to-toggle is enabled (`AccessibilityPrompter`), and installs both a global and local `NSEvent` monitor for `flagsChanged`, both forwarded to `AppState.shared.holdToToggle`. That `HoldToToggle` object (in `Sources/AppState.swift`) captures the mute state on press, flips it, and restores it on release — so the same configured key acts as push-to-talk when muted and push-to-mute when unmuted. It tells left from right modifiers, ends the hold if the setting changes, and lets an explicit toggle replace the hold.
+- **`MuteCheckApp`** (`Sources/MuteCheckApp.swift`) — app entry point. Defines a `Settings` scene (Preferences window with the `ShortcutRecorderView` and a `Picker` for `HoldToggleKey`). The `AppDelegate` (`NSApplicationDelegate`) does the non-declarative setup on launch: registers the overlay windows, wires the global `toggleMute` hotkey via `GlobalHotKey.shared.register(_:onKeyUp:)`, requests Accessibility permission only once hold-to-toggle is enabled (`AccessibilityPrompter`), and installs both a global and local `NSEvent` monitor for `flagsChanged`, both forwarded to `AppState.shared.holdToToggle`. That `HoldToToggle` object (in `Sources/AppState.swift`) captures the mute state on press, flips it, and restores it on release — so the same configured key acts as push-to-talk when muted and push-to-mute when unmuted. It tells left from right modifiers, ends the hold if the setting changes, and lets an explicit toggle replace the hold.
 - **`OverlayManager`** (`Sources/OverlayManager.swift`) — creates one borderless, click-through (`ignoresMouseEvents`), always-on-top (`.screenSaver` level) `NSWindow` per `NSScreen`, hosting an `OverlayView`. Rebuilds all windows on `didChangeScreenParametersNotification` (e.g. display connected/disconnected/resolution change).
 - **`OverlayView`** (`Sources/OverlayView.swift`) — the actual red/green screen-edge border + floating "MUTED"/"MIC HOT" badge, driven directly off `AppState.shared.isMuted` and `overlayEnabled`.
 
@@ -40,7 +40,7 @@ Data flow for a mute toggle: hotkey or menu → `AppState.toggleMute()`/`setMute
 
 ## Dependencies
 
-None. `Sources/GlobalHotKey.swift` implements global hotkey registration directly via Carbon's `RegisterEventHotKey`/`InstallEventHandler` (the same mechanism the previously-used `KeyboardShortcuts` package relied on internally, sized down to MicCheck's single fixed shortcut).
+None. `Sources/GlobalHotKey.swift` implements global hotkey registration directly via Carbon's `RegisterEventHotKey`/`InstallEventHandler` (the same mechanism the previously-used `KeyboardShortcuts` package relied on internally, sized down to MuteCheck's single fixed shortcut).
 
 ## Permissions
 
