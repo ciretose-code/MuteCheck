@@ -8,14 +8,18 @@ Mute and unmute your Mac's microphone from anywhere, and always see which state 
 - **On-screen status** — a colored fade around the edges of every display and a badge: red **MUTED**, green **MIC HOT**, or orange **CAN'T MUTE** when a mic in use can't be controlled.
 - **Adjustable fade** — set the depth, softness and corner radius of the colored edge in Settings.
 - **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute.
-- **Audio Hijack block** — add Mute//Check to an Audio Hijack session to mute any mic there, even one macOS can't.
+- **Audio Unit for Audio Hijack** — add the Mute//Check block to an Audio Hijack session to mute any mic there, even one macOS can't. It also loads in [other apps that support Audio Units](#other-apps).
 - **Every mic at once** — mutes all your physical mics, not just the default, including any you plug in while muted. They stay muted until you unmute, even if macOS or another app tries to turn one back on.
 
 Mute//Check has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Settings, hide the overlay, or quit.
 
 Microphones without a mute control are muted by setting their input volume to zero. Some audio interfaces offer neither; Mute//Check can't mute those, and warns you when an app is recording from one while you're muted.
 
-## Using it with Audio Hijack
+## Audio Hijack and other Audio Unit apps
+
+Mute//Check includes an Audio Unit, the standard Mac format for audio plug-ins. It silences the audio passing through it while you're muted, so it works with any mic, including audio interfaces that macOS can't mute. There's nothing extra to install: it's part of the app.
+
+### Audio Hijack
 
 1. Open Mute//Check once, then restart Audio Hijack.
 2. Find **Mute//Check** under **Audio Unit Effects** in the block list, and drag it in right after your **Input Device** block.
@@ -26,6 +30,20 @@ While you're muted the block outputs silence and the recording keeps running. Cl
 - **If Mute//Check isn't running** — pass the audio through, or stay silent. It passes through unless you change this, so quitting while muted makes your mic live in Audio Hijack.
 
 Every Audio Hijack session that records from a mic needs its own block: once one block is running, Mute//Check assumes they all have one.
+
+### Other apps
+
+The Audio Unit is a version 3 (AUv3) effect, so it should also load in other Mac apps that support those, such as:
+
+- Logic Pro, MainStage and GarageBand
+- Ableton Live 11.2 or later
+- REAPER
+
+Add it as the first effect on your mic's track. In a recording app, what gets saved may be the sound from before any effects, so make a test recording first. Mute//Check has only been tested with Audio Hijack, and the **CAN'T MUTE** warning only takes the block into account there. In other apps you may see the warning even while the block is silencing your mic.
+
+### Zoom, Teams and other call apps
+
+Call apps generally don't load Audio Units. To use the block with them, send your mic through Audio Hijack to a virtual device made with [Loopback](https://rogueamoeba.com/loopback/), then choose that device as the mic in the call app. Rogue Amoeba [explains the setup](https://rogueamoeba.com/support/knowledgebase/?showArticle=MicEffects&product=Loopback).
 
 ## Requirements
 
