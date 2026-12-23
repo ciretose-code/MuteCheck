@@ -58,7 +58,7 @@ struct MenuButtonView: View {
             appState.holdToggleEnabled.toggle()
         })
         menu.addItem(.separator())
-        menu.addItem(ClosureMenuItem(title: "Preferences...") {
+        menu.addItem(ClosureMenuItem(title: "Settings…") {
             openSettings()
         })
         menu.addItem(ClosureMenuItem(title: "Quit") {

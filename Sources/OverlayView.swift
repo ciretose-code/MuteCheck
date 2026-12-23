@@ -32,9 +32,12 @@ struct OverlayView: View {
             if appState.overlayEnabled {
                 ZStack {
                     // Frame overlay
-                    RoundedRectangle(cornerRadius: 0)
-                        .stroke(color, lineWidth: 16)
-                        .opacity(0.8)
+                    EdgeGlow(
+                        color: color,
+                        depth: appState.glowDepth,
+                        softness: appState.glowSoftness,
+                        cornerRadius: appState.glowCornerRadius
+                    )
                         .ignoresSafeArea()
                     
                     // Floating badge indicator
@@ -58,6 +61,45 @@ struct OverlayView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+/// Color that is solid at the screen edge and fades out toward the middle, with rounded corners.
+struct EdgeGlow: View {
+    let color: Color
+
+    /// How far in from the edge the middle of the fade sits.
+    var depth: CGFloat = EdgeGlow.defaultDepth
+    /// How soft the fade is.
+    var softness: CGFloat = EdgeGlow.defaultSoftness
+    var cornerRadius: CGFloat = EdgeGlow.defaultCornerRadius
+
+    static let defaultDepth: CGFloat = 16
+    static let defaultSoftness: CGFloat = 8
+    static let defaultCornerRadius: CGFloat = 32
+
+    var body: some View {
+        Frame(depth: depth, cornerRadius: cornerRadius)
+            .fill(color, style: FillStyle(eoFill: true))
+            .blur(radius: softness)
+            .clipped()
+    }
+
+    /// Everything outside a rounded window. It extends past the view's bounds so
+    /// that blurring doesn't also fade the screen edge.
+    private struct Frame: Shape {
+        let depth: CGFloat
+        let cornerRadius: CGFloat
+
+        func path(in rect: CGRect) -> Path {
+            var path = Path(rect.insetBy(dx: -100, dy: -100))
+            path.addRoundedRect(
+                in: rect.insetBy(dx: depth, dy: depth),
+                cornerSize: CGSize(width: cornerRadius, height: cornerRadius),
+                style: .continuous
+            )
+            return path
         }
     }
 }

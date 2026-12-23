@@ -39,6 +39,9 @@ class AppState: ObservableObject {
     @AppStorage("holdToggleEnabled") var holdToggleEnabled: Bool = false
     @AppStorage("holdToggleKey") var holdToggleKey: HoldToggleKey = .rightOption
     @AppStorage("overlayEnabled") var overlayEnabled: Bool = true
+    @AppStorage("glowDepth") var glowDepth: Double = EdgeGlow.defaultDepth
+    @AppStorage("glowSoftness") var glowSoftness: Double = EdgeGlow.defaultSoftness
+    @AppStorage("glowCornerRadius") var glowCornerRadius: Double = EdgeGlow.defaultCornerRadius
     @AppStorage("toggleMuteShortcut") var toggleMuteShortcut: RecordedShortcut = .default
 
     /// True only when the hardware confirms the mic is muted.
@@ -58,6 +61,12 @@ class AppState: ObservableObject {
         AudioController.shared.onChange = { [weak self] state in
             self?.micState = state
         }
+    }
+
+    func resetGlow() {
+        glowDepth = EdgeGlow.defaultDepth
+        glowSoftness = EdgeGlow.defaultSoftness
+        glowCornerRadius = EdgeGlow.defaultCornerRadius
     }
 
     func toggleMute(viaShortcut: Bool = false) {
