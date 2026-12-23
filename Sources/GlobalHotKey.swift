@@ -45,6 +45,15 @@ extension RecordedShortcut: RawRepresentable {
 }
 
 extension RecordedShortcut {
+    var modifierFlags: NSEvent.ModifierFlags {
+        var flags: NSEvent.ModifierFlags = []
+        if carbonModifiers & controlKey != 0 { flags.insert(.control) }
+        if carbonModifiers & optionKey != 0 { flags.insert(.option) }
+        if carbonModifiers & shiftKey != 0 { flags.insert(.shift) }
+        if carbonModifiers & cmdKey != 0 { flags.insert(.command) }
+        return flags
+    }
+
     static let `default` = RecordedShortcut(
         keyCode: kVK_ANSI_M,
         carbonModifiers: cmdKey | shiftKey,

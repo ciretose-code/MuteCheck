@@ -27,17 +27,40 @@ APP_NAME="MicCheck"
 ARCHIVE_PATH="build/${SCHEME}.xcarchive"
 EXPORT_PATH="build/export"
 
+PBXPROJ="${PROJECT}/project.pbxproj"
+
+# ── 0. Preflight ───────────────────────────────────────────────────────────────
+# The release is tagged on a commit, so it has to match what is on the remote.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "error: uncommitted changes; commit or stash them first" >&2
+  exit 1
+fi
+git fetch --quiet
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse '@{u}')" ]; then
+  echo "error: branch is not in sync with its upstream; push or pull first" >&2
+  exit 1
+fi
+gh auth status > /dev/null
+
+# Nothing from an earlier run may be picked up by this one.
+rm -rf "$ARCHIVE_PATH" "$EXPORT_PATH"
 mkdir -p build
 
 # ── 1. Increment build number ──────────────────────────────────────────────────
-VERSION=$(xcodebuild -project "$PROJECT" -scheme "$SCHEME" -showBuildSettings 2>/dev/null \
-  | awk '/MARKETING_VERSION/{print $3}')
-xcrun agvtool next-version -all > /dev/null
-BUILD=$(xcrun agvtool what-version -terse)
+# Edited directly: `agvtool` would overwrite the $(CURRENT_PROJECT_VERSION)
+# reference in Info.plist with a literal number.
+SETTINGS=$(xcodebuild -project "$PROJECT" -scheme "$SCHEME" -showBuildSettings 2>/dev/null)
+VERSION=$(echo "$SETTINGS" | awk '$1 == "MARKETING_VERSION" {print $3}')
+PREVIOUS_BUILD=$(echo "$SETTINGS" | awk '$1 == "CURRENT_PROJECT_VERSION" {print $3}')
+BUILD=$((PREVIOUS_BUILD + 1))
 TAG="v${VERSION}.${BUILD}"
-DMG_NAME="${APP_NAME}-${VERSION}"
+DMG_NAME="${APP_NAME}-${VERSION}.${BUILD}"
 DMG_PATH="build/${DMG_NAME}.dmg"
 echo "▶ ${APP_NAME} ${VERSION} (build ${BUILD}) → ${TAG}"
+
+# Undo the bump if anything fails before it is committed.
+trap 'git checkout --quiet -- "$PBXPROJ"' EXIT
+sed -i '' "s/CURRENT_PROJECT_VERSION = ${PREVIOUS_BUILD};/CURRENT_PROJECT_VERSION = ${BUILD};/" "$PBXPROJ"
 
 # ── 2. Archive ─────────────────────────────────────────────────────────────────
 echo "▶ Archiving..."
@@ -48,7 +71,7 @@ xcodebuild archive \
   -archivePath "$ARCHIVE_PATH" \
   -destination "generic/platform=macOS" \
   -allowProvisioningUpdates \
-  | grep -E "^(error:|warning:|Build succeeded|Archive succeeded|/)" || true
+  -quiet
 
 # ── 3. Export (Developer ID signed) ───────────────────────────────────────────
 echo "▶ Exporting..."
@@ -100,18 +123,20 @@ xcrun stapler staple "$DMG_PATH"
 echo "▶ Verifying staple..."
 xcrun stapler validate "$DMG_PATH"
 
-# ── 8. Publish GitHub release ─────────────────────────────────────────────────
+# ── 8. Commit and push the build number ────────────────────────────────────────
+echo "▶ Committing build number ${BUILD}..."
+git add "$PBXPROJ"
+git commit -m "Release ${TAG} (build ${BUILD})"
+trap - EXIT
+git push
+
+# ── 9. Publish GitHub release, tagged on that commit ───────────────────────────
 echo "▶ Publishing GitHub release ${TAG}..."
 gh release create "$TAG" \
   "$DMG_PATH" \
+  --target "$(git rev-parse HEAD)" \
   --title "${APP_NAME} ${TAG}" \
   --generate-notes
-
-# ── 9. Commit and push incremented build number ───────────────────────────────
-echo "▶ Committing build number ${BUILD}..."
-git add "$PROJECT/project.pbxproj"
-git commit -m "Release ${TAG} (build ${BUILD})"
-git push
 
 echo ""
 echo "✅ Released: ${TAG}"

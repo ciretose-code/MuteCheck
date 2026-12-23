@@ -41,9 +41,13 @@ struct MenuButtonView: View {
     private func buildMenu() -> NSMenu {
         let menu = NSMenu()
 
-        menu.addItem(ClosureMenuItem(title: "Muted", state: appState.isMuted ? .on : .off) {
-            appState.setMute(!appState.isMuted)
-        })
+        menu.autoenablesItems = false
+
+        let muteItem = ClosureMenuItem(title: "Muted", state: appState.isMuted ? .on : .off) {
+            appState.toggleMute()
+        }
+        muteItem.isEnabled = appState.micState != .unavailable
+        menu.addItem(muteItem)
         menu.addItem(ClosureMenuItem(title: "Show Overlay", state: appState.overlayEnabled ? .on : .off) {
             appState.overlayEnabled.toggle()
         })
