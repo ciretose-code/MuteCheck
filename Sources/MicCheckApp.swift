@@ -45,6 +45,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var globalMonitor: Any?
     private var settingsObserver: Any?
 
+    private let accessibilityPrompter = AccessibilityPrompter(
+        isHoldEnabled: { AppState.shared.holdToggleEnabled },
+        isTrusted: { AXIsProcessTrusted() },
+        prompt: {
+            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
+            AXIsProcessTrustedWithOptions(options as CFDictionary)
+        }
+    )
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
 
@@ -52,17 +61,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             AppState.shared.toggleMute(viaShortcut: true)
         }
 
-        // Force the app to request Accessibility permissions if needed (needed for global hold-to-toggle)
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
-        AXIsProcessTrustedWithOptions(options as CFDictionary)
+        // Global hold-to-toggle needs Accessibility access.
+        accessibilityPrompter.promptIfNeeded()
 
         setupHoldToggleMonitor()
 
         // Disabling or changing the hold key mid-hold must still restore the mic.
         settingsObserver = NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification, object: nil, queue: .main
-        ) { _ in
+        ) { [weak self] _ in
             AppState.shared.holdToToggle.settingsChanged()
+            self?.accessibilityPrompter.promptIfNeeded()
         }
     }
 

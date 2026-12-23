@@ -153,3 +153,23 @@ final class HoldToToggle {
         setMute(prior)
     }
 }
+
+/// Asks for Accessibility access only once hold-to-toggle is actually in use.
+final class AccessibilityPrompter {
+    private let isHoldEnabled: () -> Bool
+    private let isTrusted: () -> Bool
+    private let prompt: () -> Void
+    private var hasPrompted = false
+
+    init(isHoldEnabled: @escaping () -> Bool, isTrusted: @escaping () -> Bool, prompt: @escaping () -> Void) {
+        self.isHoldEnabled = isHoldEnabled
+        self.isTrusted = isTrusted
+        self.prompt = prompt
+    }
+
+    func promptIfNeeded() {
+        guard !hasPrompted, isHoldEnabled(), !isTrusted() else { return }
+        hasPrompted = true
+        prompt()
+    }
+}
