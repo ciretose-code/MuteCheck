@@ -9,7 +9,7 @@ Mute and unmute your Mac's microphone from anywhere, and always see which state 
 - **Global shortcut** — toggle mute from any app (⌘⇧M by default, changeable in Settings).
 - **On-screen status** — a colored fade around the edges of every display and a badge: red **MUTED**, green **MIC HOT**, or orange **CAN'T MUTE** when a mic in use can't be controlled.
 - **Adjustable fade** — set the depth, softness and corner radius of the colored edge in Settings.
-- **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute.
+- **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute. This is the only feature that needs [Accessibility permission](#permissions).
 - **Audio Unit for Audio Hijack** — add the Mute//Check block to an [Audio Hijack](https://rogueamoeba.com/audiohijack/) session to mute any mic there, even one macOS can't. It should also load in [other apps that support Audio Units](#other-apps).
 - **Every mic at once** — mutes all your physical mics, not just the default, including any you plug in while muted. They stay muted until you unmute, even if macOS or another app tries to turn one back on.
 
@@ -67,7 +67,7 @@ shasum -a 256 -c SHA256SUMS
 
 Mute//Check never records or listens to audio; it only reads and changes the input device's mute and volume settings. In Audio Hijack, the block passes your audio along or silences it, and never stores or sends it. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
 
-Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. Mute//Check asks for it only when you turn that feature on.
+**Accessibility** access is optional. Only hold-to-toggle needs it, to notice you pressing and releasing the modifier key while another app is in front. Mute//Check asks for it only when that feature is on. Everything else works without it, including the global shortcut, the on-screen status and the Audio Hijack block. Mute//Check's Settings shows whether it's **Enabled** or **Disabled**; click **Disabled** to open the right page in System Settings.
 
 ## Building from source
 

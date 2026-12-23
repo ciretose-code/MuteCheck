@@ -45,5 +45,5 @@ None. `Sources/GlobalHotKey.swift` implements global hotkey registration directl
 
 ## Permissions
 
-- Accessibility (requested only when hold-to-toggle is enabled) — needed for the global modifier-key monitor to work outside the app's own windows.
+- Accessibility (requested only when hold-to-toggle is enabled) — needed for the global modifier-key monitor to work outside the app's own windows. `AccessibilityStatus` (in `Sources/AppState.swift`) drives the Enabled/Disabled row in Settings; it is polled on `AppState`'s 2-second timer, and the monitor is reinstalled when access is granted.
 - `Info.plist` also declares `NSMicrophoneUsageDescription`.
