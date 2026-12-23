@@ -2,6 +2,7 @@
   "scheme": "MuteCheck",
   "project": "MuteCheck.xcodeproj",
   "appName": "MuteCheck",
+  "releaseTitle": "Mute//Check",
   "notaryProfile": "osxr-notary",
   "versionSource": "plist",
   "infoPlist": "Info.plist",
