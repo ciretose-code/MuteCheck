@@ -7,7 +7,7 @@ struct OverlayView: View {
         switch appState.micState {
         case .muted: return .red
         case .live: return .green
-        case .unavailable, .exposed: return .orange
+        case .unavailable, .exposed, .lowered: return .orange
         }
     }
 
@@ -15,7 +15,7 @@ struct OverlayView: View {
         switch appState.micState {
         case .muted: return "mic.slash.fill"
         case .live: return "mic.fill"
-        case .unavailable, .exposed: return "exclamationmark.triangle.fill"
+        case .unavailable, .exposed, .lowered: return "exclamationmark.triangle.fill"
         }
     }
 
@@ -24,6 +24,7 @@ struct OverlayView: View {
         case .muted: return "MUTED"
         case .live: return "MIC HOT"
         case .unavailable: return "CAN'T MUTE"
+        case .lowered: return "TURNED DOWN"
         case .exposed(let mics): return "CAN'T MUTE: " + mics.joined(separator: ", ")
         }
     }

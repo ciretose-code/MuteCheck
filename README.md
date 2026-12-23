@@ -20,7 +20,10 @@ Microphones without a mute control are muted by setting their input volume to ze
 1. Open Mute//Check once, then restart Audio Hijack.
 2. Find **Mute//Check** under **Audio Unit Effects** in the block list, and drag it in right after your **Input Device** block.
 
-While you're muted the block outputs silence and the recording keeps running. If Mute//Check isn't running, the block passes your audio through, so quitting while muted makes your mic live in Audio Hijack.
+While you're muted the block outputs silence and the recording keeps running. Click the block to see its status, mute or unmute, and change its settings, which are saved with the session:
+
+- **When muted** — silence the audio, or only turn it down. If you turn it down you can still be heard, so the on-screen badge says **TURNED DOWN** instead of MUTED.
+- **If Mute//Check isn't running** — pass the audio through, or stay silent. It passes through unless you change this, so quitting while muted makes your mic live in Audio Hijack.
 
 Every Audio Hijack session that records from a mic needs its own block: once one block is running, Mute//Check assumes they all have one.
 

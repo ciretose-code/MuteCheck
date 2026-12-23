@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0A1F3000000000000000019 /* BlockPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000020 /* BlockPanel.swift */; };
 		C0A1F3000000000000000001 /* MuteSignal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000002 /* MuteSignal.swift */; };
 		C0A1F3000000000000000003 /* MuteBlock.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000004 /* MuteBlock.m */; };
 		C0A1F3000000000000000005 /* MuteCheckBlock.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0A1F3000000000000000006 /* MuteCheckBlock.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -45,6 +46,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C0A1F3000000000000000020 /* BlockPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockPanel.swift; sourceTree = "<group>"; };
+		C0A1F3000000000000000021 /* MuteBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MuteBlock.h; sourceTree = "<group>"; };
 		C0A1F3000000000000000002 /* MuteSignal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteSignal.swift; sourceTree = "<group>"; };
 		C0A1F3000000000000000004 /* MuteBlock.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MuteBlock.m; sourceTree = "<group>"; };
 		C0A1F3000000000000000006 /* MuteCheckBlock.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MuteCheckBlock.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -76,6 +79,8 @@
 		C0A1F3000000000000000012 /* AudioUnit */ = {
 			isa = PBXGroup;
 			children = (
+				C0A1F3000000000000000020 /* BlockPanel.swift */,
+				C0A1F3000000000000000021 /* MuteBlock.h */,
 				C0A1F3000000000000000004 /* MuteBlock.m */,
 				C0A1F3000000000000000010 /* Info.plist */,
 				C0A1F3000000000000000011 /* AudioUnit.entitlements */,
@@ -233,6 +238,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0A1F3000000000000000019 /* BlockPanel.swift in Sources */,
 				C0A1F3000000000000000003 /* MuteBlock.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -277,6 +283,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck.Block;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = AudioUnit/MuteBlock.h;
 			};
 			name = Debug;
 		};
@@ -294,6 +301,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.app.mutecheck.MuteCheck.Block;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = AudioUnit/MuteBlock.h;
 			};
 			name = Release;
 		};

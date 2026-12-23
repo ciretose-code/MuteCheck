@@ -64,6 +64,10 @@ class AppState: ObservableObject {
             self?.micState = state
         }
 
+        AudioController.shared.onBlockRequest = { [weak self] muted in
+            if self?.isMuted != muted { self?.toggleMute() }
+        }
+
         // Nothing announces an app starting to record, or an Audio Hijack block that vanished.
         let timer = Timer(timeInterval: 2, repeats: true) { _ in
             AudioController.shared.refresh()

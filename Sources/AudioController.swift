@@ -9,10 +9,12 @@ enum MicState: Equatable {
     case unavailable
     /// The default input is muted, but these mics are in use and still live.
     case exposed([String])
+    /// Muted, but the Audio Hijack block is only turning a live mic down.
+    case lowered
 
     var isMuted: Bool {
         switch self {
-        case .muted, .exposed: return true
+        case .muted, .exposed, .lowered: return true
         case .live, .unavailable: return false
         }
     }
@@ -28,6 +30,7 @@ protocol AudioHardware: AnyObject {
     var isBlockMuted: Bool { get set }
     var blockStatus: BlockStatus { get }
     func observeBlock(_ handler: @escaping () -> Void)
+    func observeBlockRequests(_ handler: @escaping (Bool) -> Void)
     func uid(of device: AudioDeviceID) -> String
     func name(of device: AudioDeviceID) -> String
     func canSetMute(_ device: AudioDeviceID) -> Bool
@@ -66,6 +69,8 @@ final class AudioController {
     private var isWaitingForSpeakers = false
     private var knownInputs: Set<AudioDeviceID> = []
     var onChange: ((MicState) -> Void)?
+    /// The panel of the Audio Hijack block asked to mute or unmute.
+    var onBlockRequest: ((Bool) -> Void)?
 
     /// UIDs of mics this app muted, so that unmuting leaves alone any the user muted themselves.
     /// Saved, because the mics stay muted if the app quits.
@@ -91,6 +96,9 @@ final class AudioController {
         }
         hardware.observeBlock { [weak self] in
             self?.refresh()
+        }
+        hardware.observeBlockRequests { [weak self] in
+            self?.onBlockRequest?($0)
         }
         observeCurrentDevice()
         keepMuted = state.isMuted
@@ -238,8 +246,12 @@ final class AudioController {
         guard let muted = readMuted(device) ?? (block == .idle ? nil : keepMuted) else { return .unavailable }
         guard muted else { return .live }
 
-        let live = hardware.inputDevicesInUse(ignoringAudioHijack: block == .silent).filter { readMuted($0) != true }
-        return live.isEmpty ? .muted : .exposed(live.map(hardware.name).sorted())
+        func liveMics(ignoringAudioHijack: Bool) -> [AudioDeviceID] {
+            hardware.inputDevicesInUse(ignoringAudioHijack: ignoringAudioHijack).filter { readMuted($0) != true }
+        }
+        let live = liveMics(ignoringAudioHijack: block == .silent || block == .lowered)
+        if !live.isEmpty { return .exposed(live.map(hardware.name).sorted()) }
+        return block == .lowered && !liveMics(ignoringAudioHijack: false).isEmpty ? .lowered : .muted
     }
 
     /// Nil if the device has no control to mute it with.
@@ -316,6 +328,10 @@ final class CoreAudioHardware: AudioHardware {
 
     func observeBlock(_ handler: @escaping () -> Void) {
         signal.observe(handler)
+    }
+
+    func observeBlockRequests(_ handler: @escaping (Bool) -> Void) {
+        signal.observeRequests(handler)
     }
 
     private func isPhysicalInput(_ device: AudioDeviceID) -> Bool {
