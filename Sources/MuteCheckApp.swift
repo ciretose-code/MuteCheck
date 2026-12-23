@@ -26,7 +26,6 @@ struct MuteCheckApp: App {
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    AccessibilityRow()
                     Divider()
                     GlowSlider(label: "Fade Depth:", value: $appState.glowDepth, range: 4...60)
                     GlowSlider(label: "Fade Softness:", value: $appState.glowSoftness, range: 0...30)
@@ -89,34 +88,6 @@ struct StyledWindowTitle: NSViewRepresentable {
     }
 }
 
-/// Shows whether hold-to-toggle has the access it needs, and opens System Settings if not.
-struct AccessibilityRow: View {
-    @ObservedObject var status = AccessibilityStatus.shared
-
-    var body: some View {
-        LabeledContent("Accessibility:") {
-            if status.isEnabled {
-                Label("Enabled", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-            } else {
-                Button { status.enable() } label: {
-                    Label("Disabled", systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.red)
-                }
-                .accessibilityHint("Opens Accessibility settings")
-            }
-        }
-        if !status.isEnabled {
-            LabeledContent("") {
-                Text("Hold Key won't work in other apps. Click Disabled, then turn on Mute//Check in System Settings.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-}
-
 /// A whole-number slider with its current value beside it.
 struct GlowSlider: View {
     let label: String
@@ -141,12 +112,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var globalMonitor: Any?
     private var settingsObserver: Any?
 
-    private let accessibilityPrompter = AccessibilityPrompter(
-        isHoldEnabled: { AppState.shared.holdToggleEnabled },
-        isTrusted: { AXIsProcessTrusted() },
-        prompt: { AccessibilityStatus.shared.prompt() }
-    )
-
     func applicationDidFinishLaunching(_ notification: Notification) {
         OverlayManager.shared.setupOverlays()
 
@@ -154,20 +119,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             AppState.shared.toggleMute(viaShortcut: true)
         }
 
-        // Global hold-to-toggle needs Accessibility access.
-        accessibilityPrompter.promptIfNeeded()
-
         setupHoldToggleMonitor()
-
-        // A monitor added before access was granted may never receive events, so replace it.
-        AccessibilityStatus.shared.onGranted = { [weak self] in self?.startGlobalMonitor() }
 
         // Disabling or changing the hold key mid-hold must still restore the mic.
         settingsObserver = NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification, object: nil, queue: .main
-        ) { [weak self] _ in
+        ) { _ in
             AppState.shared.holdToToggle.settingsChanged()
-            self?.accessibilityPrompter.promptIfNeeded()
         }
     }
 
@@ -175,15 +133,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         AppState.shared.holdToToggle.flagsChanged(keyCode: event.keyCode, flags: event.modifierFlags)
     }
 
-    private func startGlobalMonitor() {
-        if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
+    func setupHoldToggleMonitor() {
+        // Modifier keys on their own don't need Accessibility permission, unlike other keys.
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
             self?.handleFlagsChanged(event)
         }
-    }
-
-    func setupHoldToggleMonitor() {
-        startGlobalMonitor()
 
         NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
             self?.handleFlagsChanged(event)
