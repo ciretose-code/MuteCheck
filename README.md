@@ -15,7 +15,7 @@ Microphones without a mute control are muted by setting their input volume to ze
 
 ## Requirements
 
-- macOS 14 Sonoma or later
+- macOS 26 Tahoe or later
 
 ## Install
 
