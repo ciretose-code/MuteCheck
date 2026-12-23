@@ -1,7 +1,7 @@
 {
-  "scheme": "MicCheck",
-  "project": "MicCheck.xcodeproj",
-  "appName": "MicCheck",
+  "scheme": "MuteCheck",
+  "project": "MuteCheck.xcodeproj",
+  "appName": "MuteCheck",
   "notaryProfile": "osxr-notary",
   "versionSource": "plist",
   "infoPlist": "Info.plist",

@@ -17,8 +17,8 @@ jobs:
       - name: Build
         run: |
           xcodebuild \
-            -project MicCheck.xcodeproj \
-            -scheme MicCheck \
+            -project MuteCheck.xcodeproj \
+            -scheme MuteCheck \
             -configuration Debug \
             -destination 'platform=macOS' \
             CODE_SIGNING_ALLOWED=NO \

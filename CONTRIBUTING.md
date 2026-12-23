@@ -1,4 +1,4 @@
-# Contributing to MicCheck
+# Contributing to MuteCheck
 
 Thanks for your interest in contributing. This is a small personal project, but pull requests and issues are welcome.
 
@@ -10,8 +10,8 @@ Thanks for your interest in contributing. This is a small personal project, but 
    cp Config/Local.xcconfig.template Config/Local.xcconfig
    # Edit Config/Local.xcconfig and set DEVELOPMENT_TEAM to your Team ID
    ```
-3. Open `MicCheck.xcodeproj` in Xcode 26+.
-4. Build and run the `MicCheck` scheme.
+3. Open `MuteCheck.xcodeproj` in Xcode 26+.
+4. Build and run the `MuteCheck` scheme.
 
 ## What's welcome
 

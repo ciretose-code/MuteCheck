@@ -1,4 +1,4 @@
-# Mic//Check
+# Mute//Check
 
 Mute and unmute your Mac's microphone from anywhere, and always see which state you're in.
 
@@ -9,7 +9,7 @@ Mute and unmute your Mac's microphone from anywhere, and always see which state 
 - **Hold-to-toggle** — hold a modifier key to flip your mute state and release to restore it, for push-to-talk or push-to-mute.
 - **Follows your devices** — changes made elsewhere show up, and if you're muted, a newly selected input device is muted too.
 
-Mic//Check has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Preferences, hide the overlay, or quit.
+Mute//Check has no Dock or menu bar icon. Use the **Menu** button in the bottom-left corner of each display to open Preferences, hide the overlay, or quit.
 
 Microphones without a mute control are muted by setting their input volume to zero.
 
@@ -19,7 +19,7 @@ Microphones without a mute control are muted by setting their input volume to ze
 
 ## Install
 
-Download the DMG from the [latest release](https://github.com/ciretose-code/MicCheck/releases/latest) and drag MicCheck to Applications (the app file is `MicCheck.app`; it calls itself Mic//Check).
+Download the DMG from the [latest release](https://github.com/ciretose-code/MuteCheck/releases/latest) and drag MuteCheck to Applications (the app file is `MuteCheck.app`; it calls itself Mute//Check).
 
 To verify a download, get `SHA256SUMS` and `SHA256SUMS.minisig` from the same release, then:
 
@@ -31,23 +31,23 @@ shasum -a 256 -c SHA256SUMS
 
 ## Permissions
 
-Mic//Check never records or listens to audio; it only reads and changes the input device's mute and volume settings. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
+Mute//Check never records or listens to audio; it only reads and changes the input device's mute and volume settings. If macOS asks for **Microphone** access, allow it under System Settings → Privacy & Security → Microphone.
 
-Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. Mic//Check asks for it only when you turn that feature on.
+Hold-to-toggle needs **Accessibility** access (System Settings → Privacy & Security → Accessibility) to see the modifier key while other apps are in front. Mute//Check asks for it only when you turn that feature on.
 
 ## Building from source
 
 Requires Xcode 26 or later.
 
 ```bash
-git clone https://github.com/ciretose-code/MicCheck.git
-cd MicCheck
+git clone https://github.com/ciretose-code/MuteCheck.git
+cd MuteCheck
 cp Config/Local.xcconfig.template Config/Local.xcconfig
 # Set DEVELOPMENT_TEAM in Config/Local.xcconfig to your Apple Team ID
-open MicCheck.xcodeproj
+open MuteCheck.xcodeproj
 ```
 
-Build and run the `MicCheck` scheme.
+Build and run the `MuteCheck` scheme.
 
 `Config/Local.xcconfig` is gitignored so Team IDs stay out of the repo.
 
