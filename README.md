@@ -1,5 +1,3 @@
-<img src="docs/icon.png" alt="" width="128" height="128">
-
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="Mute//Check" height="40"></picture>
 
 [![Release](https://img.shields.io/github/v/release/ciretose-code/MuteCheck)](https://github.com/ciretose-code/MuteCheck/releases/latest)
