@@ -2,6 +2,10 @@
 
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="Mute//Check" height="40"></picture>
 
+[![Release](https://img.shields.io/github/v/release/ciretose-code/MuteCheck)](https://github.com/ciretose-code/MuteCheck/releases/latest)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue)
+[![License](https://img.shields.io/github/license/ciretose-code/MuteCheck)](LICENSE)
+
 Mute and unmute your Mac's microphone from anywhere, and always see which state you're in.
 
 ## What it does
